@@ -1,0 +1,36 @@
+[
+  {
+    "id": "straight",
+    "writes": ["Shared/Habitat.swift"],
+    "rules": {"hallway.commit": "all-or-none", "attachment.minimum": "2"}
+  },
+  {
+    "id": "bend",
+    "writes": ["Shared/Habitat.swift"],
+    "rules": {"hallway.commit": "all-or-none", "attachment.minimum": "2"}
+  },
+  {
+    "id": "duck",
+    "writes": ["App/PropActions.swift"]
+  },
+  {
+    "id": "editor",
+    "reads": ["Shared/Habitat.swift"],
+    "writes": ["App/ExpansionTools.swift"],
+    "rules": {"hallway.commit": "all-or-none"}
+  },
+  {
+    "id": "motion",
+    "reads": ["Shared/Habitat.swift"],
+    "writes": ["App/TankMotion.swift"]
+  },
+  {
+    "id": "geometry-tests",
+    "reads": ["Shared/Habitat.swift"],
+    "writes": ["Tests/GeometryChecks.swift"]
+  },
+  {
+    "id": "review",
+    "after": ["editor", "motion", "geometry-tests", "duck"]
+  }
+]

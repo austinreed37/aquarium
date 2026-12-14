@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium · Mission board concept</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#113d51;background:radial-gradient(ellipse at 10% 5%,#fbfffc,transparent 55%),linear-gradient(142deg,#d4f0ef,#98d9d9);min-height:100vh;font:15px/1.4 -apple-system,BlinkMacSystemFont,sans-serif}
+main{margin:auto;max-width:440px;padding:26px 19px 18px}
+header,.row,button{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button{cursor:pointer;text-align:left;color:inherit;border:0;font:inherit}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px;margin:23px 0 4px}
+small{display:block;font-size:13px;color:#396272;font-weight:500}
+.eyebrow{letter-spacing:2px;font-weight:750;font-size:11px;text-transform:uppercase;color:#27717b}
+#count,.prize{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:30px;font-size:18px;font-weight:750;background:#124e62;color:white;padding:9px 15px}
+.pearl{display:inline-block;width:18px;height:18px;border-radius:50%;box-shadow:0 1px 3px #00334270;background:radial-gradient(circle at 32% 25%,white 10%,#fde2f7 29%,#cccef9 50%,#72ccda 70%,#fffcf5 80%);border:1px solid #ffffffb0}
+.prize{font-size:15px;gap:4px;padding:4px 9px;background:#d4f3ec;color:#125353}.prize .pearl{width:15px;height:15px}
+.card,.detail{width:100%;border:1px solid #fffffff0;background:#ffffffcf;border-radius:22px;padding:14px 15px;box-shadow:0 5px 13px #23596710;margin-top:12px}
+.card{display:grid;grid-template-columns:76px 1fr;gap:12px}
+.card:hover,.card:focus-visible{background:#fff;outline:2px solid #42a69e}
+.art{width:76px;height:95px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(#cff3eb,#98d9d8);overflow:hidden}
+.art img{width:76px;image-rendering:pixelated;margin:0;transform:translateY(-6px)}
+.rose{background:linear-gradient(#ffeedc,#f8cebb)}.lilac{background:linear-gradient(#e8e5ff,#cbcde8)}
+b{font-size:16px;letter-spacing:-.25px}
+.goal{font-size:14px;display:block;margin:6px 0;line-height:1.32}
+.risk{font-size:12px;font-weight:600;color:#246b73}
+.action{border-radius:25px;color:white;background:#0e5968;font-weight:650;padding:12px 18px;justify-content:center;width:100%;margin-top:14px}
+.detail{border:1px solid #ffffffb5;background:#f3fffe80;font-size:14px}
+#note{margin:7px 0 0}
+footer{font-size:12px;text-align:center;color:#396272;margin-top:20px}
+dialog{width:min(356px,92%);border:1px solid white;border-radius:23px;background:#f4fffd;color:inherit;padding:22px;box-shadow:0 15px 60px #092c3c49}
+dialog::backdrop{background:#0a304968;backdrop-filter:blur(5px)}
+dialog h2{margin:0 0 9px}dialog p{margin:8px 0}dialog .back{background:none;margin:8px auto 0;padding:8px 14px}
+@media(max-width:380px){.card{grid-template-columns:56px 1fr;padding:12px 10px}.art{width:56px}.art img{width:56px}.row{gap:4px}b{font-size:15px}.prize{padding:4px 6px}}
+
+dialog{width:min(410px,94%);max-height:94dvh}
+dialog select,dialog label{display:block;width:100%;font:inherit;color:inherit}
+dialog select{margin:4px 0 10px;border:1px solid #bfdfdf;background:white;padding:10px;border-radius:12px}
+dialog label{font-weight:650;font-size:14px}
+.gear{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0 12px}
+.gear button{border-radius:14px;display:block;padding:9px;border:1px solid #bedbde;background:white;font-size:14px;font-weight:680}
+.gear button[aria-pressed=true]{background:#d3f2ee;border-color:#117987;box-shadow:inset 0 0 0 1px #117987}
+.gear small{font-size:12px;margin-top:3px}
+.action:disabled{opacity:.45;cursor:default}
+#tip{font-size:14px;background:#e2f2f2;padding:10px;border-radius:12px}
+#review{border-radius:18px;display:block;margin-top:12px;padding:12px;background:#124e62;color:white;width:100%;text-align:center}
+#review[hidden]{display:none}
+</style>
+<main>
+<div class="eyebrow">Aquarium</div>
+<header><h1>Missions</h1><button id="count" aria-label="290 pearls, view balance"><span class="pearl"></span>290</button></header>
+<div class="row"><h2>Today’s choice</h2><small style="align-self:end;margin-bottom:6px">Resets at midnight</small></div>
+<small id="status">Complete either mission for 10 pearls. Practice counts.</small>
+<button class="card" id="arch">
+<span class="art"><img src="../Art/prop-seaweed.png" alt=""></span>
+<span><span class="row"><b>Garden Getaway</b><span class="prize"><i class="pearl"></i>+10</span></span>
+<span class="goal">Escape through the garden arch before Pip gets tagged.</span><span class="risk">Strong current · Longer route</span></span></button>
+<button class="card" id="gift">
+<span class="art rose"><img src="../Art/prop-bed.png" alt=""></span>
+<span><span class="row"><b>Bedside Delivery</b><span class="prize"><i class="pearl"></i>+10</span></span>
+<span class="goal">Leave a shell beside the bed and bring Pip home.</span><span class="risk">A curious resident may follow</span></span></button>
+<button id="review" hidden>Review last trip</button>
+<h2>Missing from your tank</h2>
+<button class="card" id="recover">
+<span class="art lilac"><img src="../Art/prop-couch.png" alt=""></span>
+<span><span class="row"><b>Find your couch</b><strong>›</strong></span>
+<span class="goal">Last seen on level 2. A trail of moss leads to the tunnel.</span><span class="risk">Recover early · Returns in 18h</span></span></button>
+<section class="detail"><div class="row"><b>Oyster bonus</b><strong>+10 pending</strong></div>
+<p id="note">Your pearls arrive at midnight, even if a visitor escapes with the loose pearl.</p></section>
+<footer>Design preview · Sample trips and balance only</footer>
+</main>
+<dialog id="sheet"><h2 id="title"></h2><div id="copy"></div><button class="action" id="next"></button><button class="back" id="close">Back to board</button></dialog>
+<script>
+const el=id=>document.getElementById(id)
+let earned=false
+function show(title,lines,action,fn){
+  el("title").textContent=title
+  el("copy").replaceChildren(...lines.map(line=>{const p=document.createElement("p");p.textContent=line;return p}))
+  el("next").disabled=false
+  el("next").textContent=action
+  el("next").onclick=fn
+  if(!el("sheet").open)el("sheet").showModal()
+}
+const closeSheet=()=>el("sheet").close()
+el("close").onclick=closeSheet
+let balance=290, oysterOpen=true
+const entries=["Starting balance · 290"]
+el("count").onclick=()=>show(balance+" pearls",[...entries,"Your 10 pending pearls arrive at midnight."],"Reset this example",()=>location.reload())
+el("recover").onclick=()=>show("Follow the moss",["The window caught a swimmer near the tunnel. The couch was already gone.","Look for matching moss on the far side. The owner of that tank may have seen something."],"View sample clue",()=>show("A second trail",["A scrape on the glass leads down one level. No one has seen who took the couch yet.","The couch returns in 18 hours. Getting it back early leaves your daily reward available."],"Keep this clue",closeSheet))
+const kits=[
+ ["Shell coat","Stops a bubble. Slower with cargo."],
+ ["Ribbon fins","Beat the current. Noisy near a bed."],
+ ["Bubble wand","Clears foam. The splash draws attention."],
+ ["Carry sling","Keeps cargo steady. Uses a gear slot."]
+]
+function plan(id){
+ const garden=id==="arch"
+ const goal=el(id).querySelector("b").textContent
+ const selected=new Set(garden?[0,1]:[0,3])
+ show(goal,[el(id).querySelector(".goal").textContent],"Preview trip",settleExample)
+ el("copy").insertAdjacentHTML("beforeend",`
+   <label>Destination<select id="dest"><option>Practice tank</option><option>Bea’s tank · Theft enabled</option></select></label>
+   <label>Entrance<select id="entry"><option>Garden arch · Strong current</option><option>Filter pipe · Foam ahead</option></select></label>
+   <b id="slots">Pack two items</b><div class="gear"></div><p id="tip"></p>`)
+ el("entry").selectedIndex=garden?0:1
+ const buttons=kits.map(([name,desc],i)=>{
+    const b=document.createElement("button")
+    b.innerHTML="<span>"+name+"</span><small>"+desc+"</small>"
+    b.onclick=()=>{
+       if(selected.has(i))selected.delete(i)
+       else if(selected.size<2)selected.add(i)
+       refresh()
+    }
+    document.querySelector(".gear").append(b)
+    return b
+ })
+ function refresh(){
+    const friend=el("dest").selectedIndex===1
+    const pipe=el("entry").selectedIndex===1
+    buttons.forEach((b,i)=>{
+       b.setAttribute("aria-pressed",selected.has(i))
+       b.disabled=selected.size===2&&!selected.has(i)
+       b.querySelector("span").textContent=(selected.has(i)?"✓ ":"")+kits[i][0]
+    })
+    el("slots").textContent=selected.size===2?"2/2 · Tap a check to unpack":"Pack two items · "+selected.size+"/2"
+    el("next").disabled=selected.size!==2
+    const risk=pipe?"Bubbles near the pipe could delay Pip.":"A current pushes toward the camera."
+    const daily=earned?"Daily reward already earned.":"Complete the goal for 10 pearls."
+    const extra=friend?(oysterOpen?"Loose pearl escape +3. A tag costs the cargo.":"The oyster is closed today."):"No oyster prize in practice."
+    el("tip").textContent=risk+" "+daily+" "+extra
+    el("next").textContent=selected.size===2?"See sample trip":"Choose two items"
+ }
+ el("entry").onchange=el("dest").onchange=refresh
+ refresh()
+ // These are illustrative story branches. No save, network or real trip runs here.
+ function settleExample(){
+    const friend=el("dest").selectedIndex===1
+    const pipe=el("entry").selectedIndex===1
+    const [coat,fins,wand,sling]=kits.map((_,i)=>selected.has(i))
+    const tagged=pipe?!(coat||wand):!fins
+    const detour=friend&&sling&&pipe
+    const success=!tagged&&(!garden||(!detour&&fins))
+    const story=[]
+    if(tagged)story.push(pipe?"A bubble held Pip in place until Bean tagged them.":"Pip fought the current. Bean caught up at the arch.")
+    else{
+       story.push(pipe?(coat?"The coat caught a bubble. Pip slipped into the bedroom.":"The wand cleared the foam. Bean heard the splash."):"Pip beat the current. The fins woke Bean.")
+       if(!garden)story.push("Pip tucked a shell beside the bed.")
+       if(detour)story.push("A lamp caught Pip’s eye. With the lamp in the sling, Pip took the shorter pipe home.")
+       else if(garden&&!fins)story.push("The current pushed Pip away from the garden. Pip escaped through the pipe.")
+       else story.push(garden?"Pip escaped through the garden arch.":"Pip slipped out before Bean could tag them.")
+    }
+    const daily=success&&!earned?10:0
+    const bonus=friend&&oysterOpen&&!tagged&&!detour&&sling?3:0
+    if(bonus){
+       oysterOpen=false
+       story.push("The sling carried a loose pearl home. Bea keeps the full bonus.")
+    }
+    if(daily){
+       earned=true
+       entries.push(goal+" · +10")
+       el("status").textContent="You earned 10 pearls today. Try another route for fun."
+       document.querySelectorAll(".prize").forEach(p=>p.textContent="Daily paid")
+    }
+    if(bonus)entries.push("Loose pearl · +3")
+    balance+=daily+bonus
+    el("count").innerHTML='<span class="pearl"></span>'+balance
+    el("count").setAttribute("aria-label",balance+" pearls, view balance")
+    const cargo=tagged?"Nothing taken":detour?"Lamp borrowed for up to 24 hours":bonus?"Loose pearl +3":"No cargo"
+    const evidence=friend?(pipe?"No camera sighting":"Camera recorded Pip at the arch"):"Practice only"
+    const receipt=[...story,"Mission +"+daily+" pearls · Balance "+balance,cargo+" · "+evidence]
+    const review=()=>show(success?"Goal reached":tagged?"Tagged by Bean":"Missed the arch",receipt,"Done",closeSheet)
+    el("review").hidden=false
+    el("review").onclick=review
+    review()
+ }
+}
+for(const id of ["arch","gift"])el(id).onclick=()=>plan(id)
+</script>
+</html>

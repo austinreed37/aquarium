@@ -1,0 +1,41 @@
+# Aquarium project instructions
+
+## One prompt, one coordinator
+
+The main agent owns the whole request, integration and final answer. Accept unstructured prompts. Never ask the user to pick agents, files, branches or implementation order. Respect the requested mode (brainstorm, design, review or build). A design example is not permission to implement that feature.
+
+**For multi-idea or cross-system requests, spawn subagents for independent work in parallel.** Use read-only specialists for competing designs and an independent review when there is just one safe writer. Small, isolated edits can stay with the main agent. If delegation is unavailable, follow the same order locally and report that. Only the main agent delegates. Assigned subagents follow their brief and return to the coordinator.
+
+1. Split the prompt into numbered player outcomes, constraints and observable checks. Preserve every idea, including late corrections. Combine duplicates. Compare README.md and the relevant code and tests for current behavior. Use Concept.docx for intent and Architecture.docx for implementation and proposals. On macOS, read them with `textutil -convert txt -stdout`. Flag discrepancies.
+2. Choose specialists below by responsibility. An idea can involve several roles. Many ideas can share one owner. Inspect actual call sites, data and outputs before assigning paths.
+3. Settle shared decisions before writes. For overlapping ideas, have specialists independently propose the smallest solution, a counterexample and a test, without editing. Give one domain lead both proposals. The coordinator records one decision per rule, affected interfaces, defaults, migration behavior and acceptance cases. Share the same decision with every consumer.
+4. Prefer explicit corrections, then compatible interpretations serving both goals, then the existing design and a reversible default. Never use message order alone to break a tie. If mutually exclusive product choices have material consequences and no safe default, ask one focused question about player experience. Continue unaffected work. Record what was combined, changed or held and why.
+5. For multiple implementation tasks, use the [planner and worked example](Design/Agents/README.md). Write the plan yourself, pass JSON to `ruby Tools/agent_plan.rb` on stdin, and resolve errors before dispatch. Only dispatch ready groups within available capacity. Wait for each wave and inspect its results. Reread changed interfaces before starting consumers. For design-only work use read-only briefs.
+6. Review the combined behavior against every original outcome. Fix gaps with the owner, rerun affected checks and give the user one short result with decisions, verification and any unresolved items. Avoid a stack of agent reports.
+
+## Specialist assignments
+
+| Role | Typical responsibility and files to inspect |
+| --- | --- |
+| Level design | Room rules, joins, routes, migration, footprint and lens in Shared/Habitat.swift. Keep a single geometry authority. |
+| Editor | Expansion and undo in App/ExpansionTools.swift, input in App/OceanView.swift, tool state and camera editor in App/Aquarium.swift. |
+| Scene | Shared/HabitatView.swift and Shared/OceanBackdrop.swift for floor, glass, grid and props. Coordinate projection changes with level design and saves. |
+| Pip | App/TankMotion.swift for movement, habits and visits, App/PropActions.swift for effects, Design/Abilities for the catalog. |
+| World and saves | Shared/Tank.swift and App/AquariumStore.swift for objects, projection, cameras, storage and compatibility. |
+| Art and wardrobe | Design/Isometric, Design/Art/Layers, Tools, Art, Shared/Appearance.swift, Shared/ResidentSprite.swift and App/DressingRoom.swift. |
+| Widget | Shared/WidgetScene.swift, Widget/AquariumWidget.swift and Design/Widget.md. Compare both cameras with the app. |
+| Social design | Proposed visits, replays, traps and rewards. When asked to prototype, start with reproducible local events. Keep exploratory rules separate from live saves. |
+| Verification | Own assigned test files or review read-only. Find counterexamples spanning features, especially save, relaunch and widget behavior. |
+
+## Sprite scale for design agents
+
+Before drawing or approving a sprite, compare it with Pip, a similar object and a piece of furniture in the [scale lineup](Design/Isometric/Scale.png). Judge the visible artwork at the same zoom. Pip is 16 × 32 visible pixels, the rubber duck is 16 × 14 and the couch is 61 × 52. Leave transparent space around small objects inside their 64 × 64 cells. Keep the base at (32, 46) and the shared pitch of 12 pixels per grid step.
+
+After exporting, run `swift Tools/SpriteScale.swift Design/Isometric/Scale.png` and inspect the updated lineup. Check both orientations in the room and both widget cameras. Match the footprint, tap bounds, shadow and effect anchors to the new artwork. Collection icons may magnify small details, so use the room for the final scale check.
+
+## Shared workspace
+
+- Each brief includes outcome IDs, role, agreed rules, exact writable files (empty means read-only), inputs, dependencies, forbidden side effects and checks. Return changed paths, interface changes, checks and remaining risks. Roles never grant blanket write access.
+- One writer per file across the plan, including shared tests, documentation, generated assets and Xcode project files. Send suggestions to the owner. Only the coordinator manages Git, target membership, project-wide builds and Simulator runs. Preserve pre-existing work. No push, PR or external message without authorization.
+- Before editing, inspect the working state and preserve a baseline of touched files. If scope grows, a rule changes or unexpected edits appear, pause affected work, reconcile with current contents, reschedule and notify consumers. Wait for the previous owner to stop before reassigning. Never overwrite another person's changes to make a test pass.
+- Run relevant README checks on integrated sources. Use separate temporary outputs for concurrent checks. Report actual results and any skipped device checks. See [the handoff guide](Design/Agents/README.md) for project invariants and examples.

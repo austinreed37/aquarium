@@ -1,0 +1,842 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		022C2D9594A16FEF714FCF3A /* Tank.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9067362FBA90E9CA15BAB6 /* Tank.swift */; };
+		065EF4D9B2333EB16872F395 /* Aquarium.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B8C78CA61C0255B0536C003 /* Aquarium.swift */; };
+		078555F787768731C8CC339A /* prop-rock.png in Resources */ = {isa = PBXBuildFile; fileRef = 7638DEB2A2171B466CD69CC4 /* prop-rock.png */; };
+		0897ED73FD4BDE5ABC15B6EB /* OceanBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3CF77106DBD7AAA0A21352 /* OceanBackdrop.swift */; };
+		18C70E818E7E52C5318DFD7A /* prop-seaweed.png in Resources */ = {isa = PBXBuildFile; fileRef = 133763F78563EE49C027E0D1 /* prop-seaweed.png */; };
+		19E47E588B5D4DA3E78234B0 /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005204C823B0637C29268088 /* Appearance.swift */; };
+		1A8B5BA9F864F3FDE7411B05 /* AquariumWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 7FE8353D38B81260669BB3B1 /* AquariumWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		204281F40FD309B3B4DE78EA /* ExpansionTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B887E757940A67EDBE80BD6 /* ExpansionTools.swift */; };
+		209FFD2B3D77E257259C6C15 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15EBCF445E416976A3D80C48 /* Foundation.framework */; };
+		246B2978B8E305CDFE9F3243 /* prop-fountain.png in Resources */ = {isa = PBXBuildFile; fileRef = 400971CDE98526EA88BEAD36 /* prop-fountain.png */; };
+		255823726E224E1EFE34044A /* prop-bed.png in Resources */ = {isa = PBXBuildFile; fileRef = 2087E6C7DC9E09344541467F /* prop-bed.png */; };
+		2E21022CE98F487878D71E5E /* prop-beanbag.png in Resources */ = {isa = PBXBuildFile; fileRef = C59585E4B3DA7FAFD3745543 /* prop-beanbag.png */; };
+		2E9290664E1FBE783FD88F60 /* ResidentSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8B1C4A3DAC64BA84DA9AC2 /* ResidentSprite.swift */; };
+		331594D473FA2C6B30C25724 /* Reef.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D7E34F95D0D1EEB1FC0F262 /* Reef.png */; };
+		3447996233E41CDC81CE1275 /* prop-bookshelf.png in Resources */ = {isa = PBXBuildFile; fileRef = F8AD403F7FEBAA9944CFD0C9 /* prop-bookshelf.png */; };
+		3471D4B07667F117AD5183D6 /* prop-camera.png in Resources */ = {isa = PBXBuildFile; fileRef = C971C3562D7B34C864912C60 /* prop-camera.png */; };
+		39EE50EA7CB38B4FA40D0AB8 /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005204C823B0637C29268088 /* Appearance.swift */; };
+		3B3BA242469536A131828AE9 /* AquariumWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0760693C75E65ED7816409 /* AquariumWidget.swift */; };
+		3B8DB60E75F1ECF7AA5B4850 /* prop-camera.png in Resources */ = {isa = PBXBuildFile; fileRef = C971C3562D7B34C864912C60 /* prop-camera.png */; };
+		3F31393A7646D218FF222F3A /* prop-ladder.png in Resources */ = {isa = PBXBuildFile; fileRef = EF56A21C73ABBE3DC6A07295 /* prop-ladder.png */; };
+		4D6DF4AB82947DFA3DBBD78A /* prop-seaweed.png in Resources */ = {isa = PBXBuildFile; fileRef = 133763F78563EE49C027E0D1 /* prop-seaweed.png */; };
+		59D0612BB60E357E31B4560A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15EBCF445E416976A3D80C48 /* Foundation.framework */; };
+		5AF55036E026BCD2F22B7077 /* ResidentSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8B1C4A3DAC64BA84DA9AC2 /* ResidentSprite.swift */; };
+		5C9E3AC3423AD21507AEF3C9 /* prop-plant.png in Resources */ = {isa = PBXBuildFile; fileRef = D45841914F51CE63299D08EA /* prop-plant.png */; };
+		5EFF51DE068AB51FAF92CF5F /* prop-duck.png in Resources */ = {isa = PBXBuildFile; fileRef = 87173B1CDC28E7FFB2165632 /* prop-duck.png */; };
+		67A8B3828B7DBAAA36DD9EAE /* prop-oyster.png in Resources */ = {isa = PBXBuildFile; fileRef = C4AA062AF1D7B685F771AECD /* prop-oyster.png */; };
+		6B1E3ECE5159889C27C9E798 /* OceanBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3CF77106DBD7AAA0A21352 /* OceanBackdrop.swift */; };
+		6C9C1130676976E940AF266C /* prop-couch.png in Resources */ = {isa = PBXBuildFile; fileRef = D3E9EF949D361516E6B08C93 /* prop-couch.png */; };
+		6FB1667A3B45FFF4A6A932EA /* prop-duck.png in Resources */ = {isa = PBXBuildFile; fileRef = 87173B1CDC28E7FFB2165632 /* prop-duck.png */; };
+		715E3F6C1405E9244E42B191 /* prop-fountain.png in Resources */ = {isa = PBXBuildFile; fileRef = 400971CDE98526EA88BEAD36 /* prop-fountain.png */; };
+		71737591BE2EA65C89509234 /* prop-desk.png in Resources */ = {isa = PBXBuildFile; fileRef = 3A871A463CD731C4449BB30E /* prop-desk.png */; };
+		7895961BDB21E2F8BC7EAFA9 /* prop-bubbler.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FF1AD13A5956F278BF66B7F /* prop-bubbler.png */; };
+		7BCB143C57FE4AFCC07C8E96 /* DressingRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD882EA5E3111D049A3A93C /* DressingRoom.swift */; };
+		7EB74E50BABDB5B6670008B5 /* Tank.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9067362FBA90E9CA15BAB6 /* Tank.swift */; };
+		852B81FD9CFD60E0FFBBBAEC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 15EBCF445E416976A3D80C48 /* Foundation.framework */; };
+		8A2AA819BC4294D2421ECD85 /* prop-lamp.png in Resources */ = {isa = PBXBuildFile; fileRef = 9666C5378DF61DF78E4F1341 /* prop-lamp.png */; };
+		914A8F494DCC04FD7E03C658 /* Atmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD379017A0951689BEB02EC2 /* Atmosphere.swift */; };
+		93455F62B1861FACC3E77654 /* Atmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD379017A0951689BEB02EC2 /* Atmosphere.swift */; };
+		9646BE93C1B0D8BF0C748A67 /* Swimmer.png in Resources */ = {isa = PBXBuildFile; fileRef = B760D5B30F77645EBF2B65B8 /* Swimmer.png */; };
+		9BF6E83AC2876594DB02E1FA /* WidgetScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03253B03A3F0BC8C687C2989 /* WidgetScene.swift */; };
+		AF7096CF0DB1B6314012B81D /* HabitatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC77C177854A98BCA7D0C50 /* HabitatView.swift */; };
+		B070A7CB9E319495B7D9E84A /* prop-desk.png in Resources */ = {isa = PBXBuildFile; fileRef = 3A871A463CD731C4449BB30E /* prop-desk.png */; };
+		B65B6079C995EE5AC4773408 /* prop-oyster.png in Resources */ = {isa = PBXBuildFile; fileRef = C4AA062AF1D7B685F771AECD /* prop-oyster.png */; };
+		B6F6CC9826CF2AF7476E5902 /* prop-carpet.png in Resources */ = {isa = PBXBuildFile; fileRef = 94F5D0C07F6E11CA44ACB470 /* prop-carpet.png */; };
+		B797AA890FD02CCBC8CAF4DE /* WardrobePixels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE9F1E9283ADFC73D9D8020 /* WardrobePixels.swift */; };
+		B8AF4C447EA9F99ECB045571 /* HabitatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC77C177854A98BCA7D0C50 /* HabitatView.swift */; };
+		B973CE7BDFB154E106191F6C /* AquariumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C61BB77DDB79E2A57C84BB /* AquariumStore.swift */; };
+		BF7A058CCFC34D2D118C744E /* prop-carpet.png in Resources */ = {isa = PBXBuildFile; fileRef = 94F5D0C07F6E11CA44ACB470 /* prop-carpet.png */; };
+		C0CB171B1E474351804FE3AA /* AquariumUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8324AE0AAA95A0F53FCFF59 /* AquariumUITests.swift */; };
+		C1059F8D06DD62CDF687693B /* WardrobePixels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE9F1E9283ADFC73D9D8020 /* WardrobePixels.swift */; };
+		C435F98625E662678B66723A /* prop-beanbag.png in Resources */ = {isa = PBXBuildFile; fileRef = C59585E4B3DA7FAFD3745543 /* prop-beanbag.png */; };
+		C5147295F57FF2CD11B0118C /* prop-mirror.png in Resources */ = {isa = PBXBuildFile; fileRef = 9FA8A6444EA7E21BC3D68330 /* prop-mirror.png */; };
+		C53C234D059E32225C80DFA7 /* Habitat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C80EFAE758467ACB2107192 /* Habitat.swift */; };
+		C8673B5957BEB32D1A3628AC /* prop-plant.png in Resources */ = {isa = PBXBuildFile; fileRef = D45841914F51CE63299D08EA /* prop-plant.png */; };
+		CA1DD0DF88290D8625F94765 /* prop-bookshelf.png in Resources */ = {isa = PBXBuildFile; fileRef = F8AD403F7FEBAA9944CFD0C9 /* prop-bookshelf.png */; };
+		CCA9E29BF1F86CA2573E5625 /* WidgetScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03253B03A3F0BC8C687C2989 /* WidgetScene.swift */; };
+		CE44B3FA760F4C80C89FAD0E /* prop-couch.png in Resources */ = {isa = PBXBuildFile; fileRef = D3E9EF949D361516E6B08C93 /* prop-couch.png */; };
+		D3DAE3C0F08F4C487637E978 /* OceanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C085BB47E83D82FE614493 /* OceanView.swift */; };
+		DA4B28628ACD2BDC94D0C544 /* prop-bed.png in Resources */ = {isa = PBXBuildFile; fileRef = 2087E6C7DC9E09344541467F /* prop-bed.png */; };
+		DC4CE6D043B7291E275D6232 /* prop-rock.png in Resources */ = {isa = PBXBuildFile; fileRef = 7638DEB2A2171B466CD69CC4 /* prop-rock.png */; };
+		DDCB496C8A5048643A7C9642 /* Reef.png in Resources */ = {isa = PBXBuildFile; fileRef = 4D7E34F95D0D1EEB1FC0F262 /* Reef.png */; };
+		DEC82C1567434281397BE7E0 /* prop-mirror.png in Resources */ = {isa = PBXBuildFile; fileRef = 9FA8A6444EA7E21BC3D68330 /* prop-mirror.png */; };
+		E399F36C9297C4ADD26AFED8 /* PropActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E921BA27DCE53EF481C73A8C /* PropActions.swift */; };
+		E9E457802F55577853FB7F08 /* prop-bubbler.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FF1AD13A5956F278BF66B7F /* prop-bubbler.png */; };
+		EC3ADCFAD5E23D0B7223BB6E /* TankMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8841535A6631281F0DD8B4 /* TankMotion.swift */; };
+		ECB504573F0CB9D598E6C5DE /* prop-ladder.png in Resources */ = {isa = PBXBuildFile; fileRef = EF56A21C73ABBE3DC6A07295 /* prop-ladder.png */; };
+		EF17AC5249AA3E5BF37627A1 /* prop-lamp.png in Resources */ = {isa = PBXBuildFile; fileRef = 9666C5378DF61DF78E4F1341 /* prop-lamp.png */; };
+		F64DBA9F9173823933610F84 /* Swimmer.png in Resources */ = {isa = PBXBuildFile; fileRef = B760D5B30F77645EBF2B65B8 /* Swimmer.png */; };
+		FE211196EE07B92D0C09D34F /* Habitat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C80EFAE758467ACB2107192 /* Habitat.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B9F2AD457A857372F2C38C78 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48C8FEC4F6A7F0CCEB868C3E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F07A7FCC8AE5B25D3D50DA7;
+			remoteInfo = Aquarium;
+		};
+		D45B1DC532DF4562308D0D5E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 48C8FEC4F6A7F0CCEB868C3E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7E5DA2C1330E476B5448C43;
+			remoteInfo = AquariumWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C421406FFCF9C1E10A7017B9 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1A8B5BA9F864F3FDE7411B05 /* AquariumWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		005204C823B0637C29268088 /* Appearance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Appearance.swift; sourceTree = "<group>"; };
+		03253B03A3F0BC8C687C2989 /* WidgetScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetScene.swift; sourceTree = "<group>"; };
+		133763F78563EE49C027E0D1 /* prop-seaweed.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-seaweed.png"; sourceTree = "<group>"; };
+		13C085BB47E83D82FE614493 /* OceanView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OceanView.swift; sourceTree = "<group>"; };
+		15EBCF445E416976A3D80C48 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		1DE9F1E9283ADFC73D9D8020 /* WardrobePixels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WardrobePixels.swift; sourceTree = "<group>"; };
+		1E3CF77106DBD7AAA0A21352 /* OceanBackdrop.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OceanBackdrop.swift; sourceTree = "<group>"; };
+		1FF1AD13A5956F278BF66B7F /* prop-bubbler.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-bubbler.png"; sourceTree = "<group>"; };
+		2087E6C7DC9E09344541467F /* prop-bed.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-bed.png"; sourceTree = "<group>"; };
+		2482E34D5BB4277034E2AD9F /* AquariumWidget.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = AquariumWidget.plist; sourceTree = "<group>"; };
+		2B8C78CA61C0255B0536C003 /* Aquarium.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Aquarium.swift; sourceTree = "<group>"; };
+		3499AF6D3268E2891C0C7BB0 /* Aquarium.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aquarium.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A871A463CD731C4449BB30E /* prop-desk.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-desk.png"; sourceTree = "<group>"; };
+		400971CDE98526EA88BEAD36 /* prop-fountain.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-fountain.png"; sourceTree = "<group>"; };
+		4D7E34F95D0D1EEB1FC0F262 /* Reef.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Reef.png; sourceTree = "<group>"; };
+		6B887E757940A67EDBE80BD6 /* ExpansionTools.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExpansionTools.swift; sourceTree = "<group>"; };
+		7638DEB2A2171B466CD69CC4 /* prop-rock.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-rock.png"; sourceTree = "<group>"; };
+		7CD882EA5E3111D049A3A93C /* DressingRoom.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DressingRoom.swift; sourceTree = "<group>"; };
+		7FE8353D38B81260669BB3B1 /* AquariumWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AquariumWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		82BFE1AA4FDC97FA2E843921 /* Aquarium.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Aquarium.plist; sourceTree = "<group>"; };
+		87173B1CDC28E7FFB2165632 /* prop-duck.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-duck.png"; sourceTree = "<group>"; };
+		8C80EFAE758467ACB2107192 /* Habitat.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Habitat.swift; sourceTree = "<group>"; };
+		94F5D0C07F6E11CA44ACB470 /* prop-carpet.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-carpet.png"; sourceTree = "<group>"; };
+		9666C5378DF61DF78E4F1341 /* prop-lamp.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-lamp.png"; sourceTree = "<group>"; };
+		99A33E441F878E4BD78D93C8 /* AquariumUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AquariumUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9AC77C177854A98BCA7D0C50 /* HabitatView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HabitatView.swift; sourceTree = "<group>"; };
+		9E8841535A6631281F0DD8B4 /* TankMotion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TankMotion.swift; sourceTree = "<group>"; };
+		9FA8A6444EA7E21BC3D68330 /* prop-mirror.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-mirror.png"; sourceTree = "<group>"; };
+		B760D5B30F77645EBF2B65B8 /* Swimmer.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Swimmer.png; sourceTree = "<group>"; };
+		C4AA062AF1D7B685F771AECD /* prop-oyster.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-oyster.png"; sourceTree = "<group>"; };
+		C4CA79B75556651F71EB05F8 /* Aquarium.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Aquarium.entitlements; sourceTree = "<group>"; };
+		C59585E4B3DA7FAFD3745543 /* prop-beanbag.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-beanbag.png"; sourceTree = "<group>"; };
+		C971C3562D7B34C864912C60 /* prop-camera.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-camera.png"; sourceTree = "<group>"; };
+		C9C61BB77DDB79E2A57C84BB /* AquariumStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AquariumStore.swift; sourceTree = "<group>"; };
+		CD379017A0951689BEB02EC2 /* Atmosphere.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Atmosphere.swift; sourceTree = "<group>"; };
+		D3E9EF949D361516E6B08C93 /* prop-couch.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-couch.png"; sourceTree = "<group>"; };
+		D45841914F51CE63299D08EA /* prop-plant.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-plant.png"; sourceTree = "<group>"; };
+		D8324AE0AAA95A0F53FCFF59 /* AquariumUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AquariumUITests.swift; sourceTree = "<group>"; };
+		DC8B1C4A3DAC64BA84DA9AC2 /* ResidentSprite.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResidentSprite.swift; sourceTree = "<group>"; };
+		E921BA27DCE53EF481C73A8C /* PropActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PropActions.swift; sourceTree = "<group>"; };
+		EF56A21C73ABBE3DC6A07295 /* prop-ladder.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-ladder.png"; sourceTree = "<group>"; };
+		F8AD403F7FEBAA9944CFD0C9 /* prop-bookshelf.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-bookshelf.png"; sourceTree = "<group>"; };
+		FB0760693C75E65ED7816409 /* AquariumWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AquariumWidget.swift; sourceTree = "<group>"; };
+		FB9067362FBA90E9CA15BAB6 /* Tank.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Tank.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		50B6B1BC763595E6A1958A72 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				209FFD2B3D77E257259C6C15 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6B54FF6AD9129C511E3D2FA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59D0612BB60E357E31B4560A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E322E418757EF11699A9879D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				852B81FD9CFD60E0FFBBBAEC /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05CD2B70DD4920C650156414 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				FB0760693C75E65ED7816409 /* AquariumWidget.swift */,
+			);
+			name = Widget;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		2A18329A584F4139189AA12A /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				D8324AE0AAA95A0F53FCFF59 /* AquariumUITests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		3E6BFC58E899CA6FD313FF8B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				1E3CF77106DBD7AAA0A21352 /* OceanBackdrop.swift */,
+				DC8B1C4A3DAC64BA84DA9AC2 /* ResidentSprite.swift */,
+				FB9067362FBA90E9CA15BAB6 /* Tank.swift */,
+				03253B03A3F0BC8C687C2989 /* WidgetScene.swift */,
+				8C80EFAE758467ACB2107192 /* Habitat.swift */,
+				9AC77C177854A98BCA7D0C50 /* HabitatView.swift */,
+				005204C823B0637C29268088 /* Appearance.swift */,
+				1DE9F1E9283ADFC73D9D8020 /* WardrobePixels.swift */,
+				CD379017A0951689BEB02EC2 /* Atmosphere.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		4ED8D22FC9014773CE6DD3F1 = {
+			isa = PBXGroup;
+			children = (
+				CDF4FD8B0E04538AE1FC0824 /* Products */,
+				543B53E6F58F953DFC564698 /* Frameworks */,
+				F180776E6DBB78AF4721EA3F /* App */,
+				05CD2B70DD4920C650156414 /* Widget */,
+				3E6BFC58E899CA6FD313FF8B /* Shared */,
+				2A18329A584F4139189AA12A /* Tests */,
+				C05A5DDE5921575733D00310 /* Art */,
+				A8261E273AB66D04695F6E7D /* Config */,
+			);
+			sourceTree = "<group>";
+		};
+		543B53E6F58F953DFC564698 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				82C460A17E40FCB727848D35 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		82C460A17E40FCB727848D35 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				15EBCF445E416976A3D80C48 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		A8261E273AB66D04695F6E7D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				82BFE1AA4FDC97FA2E843921 /* Aquarium.plist */,
+				2482E34D5BB4277034E2AD9F /* AquariumWidget.plist */,
+				C4CA79B75556651F71EB05F8 /* Aquarium.entitlements */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		C05A5DDE5921575733D00310 /* Art */ = {
+			isa = PBXGroup;
+			children = (
+				B760D5B30F77645EBF2B65B8 /* Swimmer.png */,
+				C59585E4B3DA7FAFD3745543 /* prop-beanbag.png */,
+				2087E6C7DC9E09344541467F /* prop-bed.png */,
+				F8AD403F7FEBAA9944CFD0C9 /* prop-bookshelf.png */,
+				1FF1AD13A5956F278BF66B7F /* prop-bubbler.png */,
+				C971C3562D7B34C864912C60 /* prop-camera.png */,
+				94F5D0C07F6E11CA44ACB470 /* prop-carpet.png */,
+				D3E9EF949D361516E6B08C93 /* prop-couch.png */,
+				3A871A463CD731C4449BB30E /* prop-desk.png */,
+				87173B1CDC28E7FFB2165632 /* prop-duck.png */,
+				EF56A21C73ABBE3DC6A07295 /* prop-ladder.png */,
+				9666C5378DF61DF78E4F1341 /* prop-lamp.png */,
+				9FA8A6444EA7E21BC3D68330 /* prop-mirror.png */,
+				C4AA062AF1D7B685F771AECD /* prop-oyster.png */,
+				D45841914F51CE63299D08EA /* prop-plant.png */,
+				133763F78563EE49C027E0D1 /* prop-seaweed.png */,
+				7638DEB2A2171B466CD69CC4 /* prop-rock.png */,
+				400971CDE98526EA88BEAD36 /* prop-fountain.png */,
+				4D7E34F95D0D1EEB1FC0F262 /* Reef.png */,
+			);
+			name = Art;
+			path = Art;
+			sourceTree = "<group>";
+		};
+		CDF4FD8B0E04538AE1FC0824 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3499AF6D3268E2891C0C7BB0 /* Aquarium.app */,
+				7FE8353D38B81260669BB3B1 /* AquariumWidget.appex */,
+				99A33E441F878E4BD78D93C8 /* AquariumUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F180776E6DBB78AF4721EA3F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2B8C78CA61C0255B0536C003 /* Aquarium.swift */,
+				C9C61BB77DDB79E2A57C84BB /* AquariumStore.swift */,
+				13C085BB47E83D82FE614493 /* OceanView.swift */,
+				9E8841535A6631281F0DD8B4 /* TankMotion.swift */,
+				6B887E757940A67EDBE80BD6 /* ExpansionTools.swift */,
+				7CD882EA5E3111D049A3A93C /* DressingRoom.swift */,
+				E921BA27DCE53EF481C73A8C /* PropActions.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6F07A7FCC8AE5B25D3D50DA7 /* Aquarium */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B06E9907F11F817C2980DA84 /* Build configuration list for PBXNativeTarget "Aquarium" */;
+			buildPhases = (
+				23CC58672384784D73D7622A /* Sources */,
+				6B54FF6AD9129C511E3D2FA6 /* Frameworks */,
+				1C84D6FE1FC5D0F58D5D8556 /* Resources */,
+				C421406FFCF9C1E10A7017B9 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8B035191314FCE5BCF5F4463 /* PBXTargetDependency */,
+			);
+			name = Aquarium;
+			productName = Aquarium;
+			productReference = 3499AF6D3268E2891C0C7BB0 /* Aquarium.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7578471325AA44B2BF78B245 /* AquariumUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 72F6080D36C4B9A7242B3CB4 /* Build configuration list for PBXNativeTarget "AquariumUITests" */;
+			buildPhases = (
+				5A0B24201FA297F90FB97B11 /* Sources */,
+				E322E418757EF11699A9879D /* Frameworks */,
+				607F9E4138AE52222C5CC55C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F606DB4862731B6D5391DFCF /* PBXTargetDependency */,
+			);
+			name = AquariumUITests;
+			productName = AquariumUITests;
+			productReference = 99A33E441F878E4BD78D93C8 /* AquariumUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A7E5DA2C1330E476B5448C43 /* AquariumWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A42858BC3010D68407B2651E /* Build configuration list for PBXNativeTarget "AquariumWidget" */;
+			buildPhases = (
+				2CBE3EE209AC9B9A5E51E0C9 /* Sources */,
+				50B6B1BC763595E6A1958A72 /* Frameworks */,
+				D3EA52BACAED3B2A81A82CDE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AquariumWidget;
+			productName = AquariumWidget;
+			productReference = 7FE8353D38B81260669BB3B1 /* AquariumWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		48C8FEC4F6A7F0CCEB868C3E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 7BD2F7C92A7CD753D3E268A5 /* Build configuration list for PBXProject "Aquarium" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4ED8D22FC9014773CE6DD3F1;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = CDF4FD8B0E04538AE1FC0824 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6F07A7FCC8AE5B25D3D50DA7 /* Aquarium */,
+				A7E5DA2C1330E476B5448C43 /* AquariumWidget */,
+				7578471325AA44B2BF78B245 /* AquariumUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1C84D6FE1FC5D0F58D5D8556 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F64DBA9F9173823933610F84 /* Swimmer.png in Resources */,
+				C435F98625E662678B66723A /* prop-beanbag.png in Resources */,
+				255823726E224E1EFE34044A /* prop-bed.png in Resources */,
+				CA1DD0DF88290D8625F94765 /* prop-bookshelf.png in Resources */,
+				7895961BDB21E2F8BC7EAFA9 /* prop-bubbler.png in Resources */,
+				3B8DB60E75F1ECF7AA5B4850 /* prop-camera.png in Resources */,
+				B6F6CC9826CF2AF7476E5902 /* prop-carpet.png in Resources */,
+				6C9C1130676976E940AF266C /* prop-couch.png in Resources */,
+				71737591BE2EA65C89509234 /* prop-desk.png in Resources */,
+				6FB1667A3B45FFF4A6A932EA /* prop-duck.png in Resources */,
+				3F31393A7646D218FF222F3A /* prop-ladder.png in Resources */,
+				8A2AA819BC4294D2421ECD85 /* prop-lamp.png in Resources */,
+				C5147295F57FF2CD11B0118C /* prop-mirror.png in Resources */,
+				67A8B3828B7DBAAA36DD9EAE /* prop-oyster.png in Resources */,
+				5C9E3AC3423AD21507AEF3C9 /* prop-plant.png in Resources */,
+				18C70E818E7E52C5318DFD7A /* prop-seaweed.png in Resources */,
+				078555F787768731C8CC339A /* prop-rock.png in Resources */,
+				715E3F6C1405E9244E42B191 /* prop-fountain.png in Resources */,
+				DDCB496C8A5048643A7C9642 /* Reef.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		607F9E4138AE52222C5CC55C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D3EA52BACAED3B2A81A82CDE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9646BE93C1B0D8BF0C748A67 /* Swimmer.png in Resources */,
+				2E21022CE98F487878D71E5E /* prop-beanbag.png in Resources */,
+				DA4B28628ACD2BDC94D0C544 /* prop-bed.png in Resources */,
+				3447996233E41CDC81CE1275 /* prop-bookshelf.png in Resources */,
+				E9E457802F55577853FB7F08 /* prop-bubbler.png in Resources */,
+				3471D4B07667F117AD5183D6 /* prop-camera.png in Resources */,
+				BF7A058CCFC34D2D118C744E /* prop-carpet.png in Resources */,
+				CE44B3FA760F4C80C89FAD0E /* prop-couch.png in Resources */,
+				B070A7CB9E319495B7D9E84A /* prop-desk.png in Resources */,
+				5EFF51DE068AB51FAF92CF5F /* prop-duck.png in Resources */,
+				ECB504573F0CB9D598E6C5DE /* prop-ladder.png in Resources */,
+				EF17AC5249AA3E5BF37627A1 /* prop-lamp.png in Resources */,
+				DEC82C1567434281397BE7E0 /* prop-mirror.png in Resources */,
+				B65B6079C995EE5AC4773408 /* prop-oyster.png in Resources */,
+				C8673B5957BEB32D1A3628AC /* prop-plant.png in Resources */,
+				4D6DF4AB82947DFA3DBBD78A /* prop-seaweed.png in Resources */,
+				DC4CE6D043B7291E275D6232 /* prop-rock.png in Resources */,
+				246B2978B8E305CDFE9F3243 /* prop-fountain.png in Resources */,
+				331594D473FA2C6B30C25724 /* Reef.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		23CC58672384784D73D7622A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				065EF4D9B2333EB16872F395 /* Aquarium.swift in Sources */,
+				B973CE7BDFB154E106191F6C /* AquariumStore.swift in Sources */,
+				D3DAE3C0F08F4C487637E978 /* OceanView.swift in Sources */,
+				EC3ADCFAD5E23D0B7223BB6E /* TankMotion.swift in Sources */,
+				6B1E3ECE5159889C27C9E798 /* OceanBackdrop.swift in Sources */,
+				2E9290664E1FBE783FD88F60 /* ResidentSprite.swift in Sources */,
+				022C2D9594A16FEF714FCF3A /* Tank.swift in Sources */,
+				CCA9E29BF1F86CA2573E5625 /* WidgetScene.swift in Sources */,
+				FE211196EE07B92D0C09D34F /* Habitat.swift in Sources */,
+				B8AF4C447EA9F99ECB045571 /* HabitatView.swift in Sources */,
+				204281F40FD309B3B4DE78EA /* ExpansionTools.swift in Sources */,
+				39EE50EA7CB38B4FA40D0AB8 /* Appearance.swift in Sources */,
+				C1059F8D06DD62CDF687693B /* WardrobePixels.swift in Sources */,
+				7BCB143C57FE4AFCC07C8E96 /* DressingRoom.swift in Sources */,
+				E399F36C9297C4ADD26AFED8 /* PropActions.swift in Sources */,
+				914A8F494DCC04FD7E03C658 /* Atmosphere.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2CBE3EE209AC9B9A5E51E0C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B3BA242469536A131828AE9 /* AquariumWidget.swift in Sources */,
+				0897ED73FD4BDE5ABC15B6EB /* OceanBackdrop.swift in Sources */,
+				5AF55036E026BCD2F22B7077 /* ResidentSprite.swift in Sources */,
+				7EB74E50BABDB5B6670008B5 /* Tank.swift in Sources */,
+				9BF6E83AC2876594DB02E1FA /* WidgetScene.swift in Sources */,
+				C53C234D059E32225C80DFA7 /* Habitat.swift in Sources */,
+				AF7096CF0DB1B6314012B81D /* HabitatView.swift in Sources */,
+				19E47E588B5D4DA3E78234B0 /* Appearance.swift in Sources */,
+				B797AA890FD02CCBC8CAF4DE /* WardrobePixels.swift in Sources */,
+				93455F62B1861FACC3E77654 /* Atmosphere.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0B24201FA297F90FB97B11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0CB171B1E474351804FE3AA /* AquariumUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8B035191314FCE5BCF5F4463 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = AquariumWidget;
+			target = A7E5DA2C1330E476B5448C43 /* AquariumWidget */;
+			targetProxy = D45B1DC532DF4562308D0D5E /* PBXContainerItemProxy */;
+		};
+		F606DB4862731B6D5391DFCF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Aquarium;
+			target = 6F07A7FCC8AE5B25D3D50DA7 /* Aquarium */;
+			targetProxy = B9F2AD457A857372F2C38C78 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		027D223C1E0E1BAD7D628AE6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		36E89E907398DABCF791EBE3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Aquarium.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/AquariumWidget.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austintopham.aquarium.AquariumWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6EC61B2E5EC31CD00C59CFF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		745785EFA4B12F699FAC8B7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austintopham.aquarium.AquariumUITests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Aquarium;
+			};
+			name = Debug;
+		};
+		D7FD194989F3C9B7BBFA6788 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austintopham.aquarium.AquariumUITests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Aquarium;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DBA210F66918013B315EFC7D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Aquarium.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/AquariumWidget.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austintopham.aquarium.AquariumWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F66ED273C6D65613506474EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Aquarium.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Aquarium.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austintopham.aquarium;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F968CC6496CC48CE815DEC7D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Aquarium.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Aquarium.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austintopham.aquarium;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		72F6080D36C4B9A7242B3CB4 /* Build configuration list for PBXNativeTarget "AquariumUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D7FD194989F3C9B7BBFA6788 /* Release */,
+				745785EFA4B12F699FAC8B7A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7BD2F7C92A7CD753D3E268A5 /* Build configuration list for PBXProject "Aquarium" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				027D223C1E0E1BAD7D628AE6 /* Debug */,
+				6EC61B2E5EC31CD00C59CFF3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A42858BC3010D68407B2651E /* Build configuration list for PBXNativeTarget "AquariumWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36E89E907398DABCF791EBE3 /* Release */,
+				DBA210F66918013B315EFC7D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B06E9907F11F817C2980DA84 /* Build configuration list for PBXNativeTarget "Aquarium" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F66ED273C6D65613506474EF /* Release */,
+				F968CC6496CC48CE815DEC7D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 48C8FEC4F6A7F0CCEB868C3E /* Project object */;
+}

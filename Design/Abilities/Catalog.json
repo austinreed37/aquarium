@@ -1,0 +1,339 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "id": "seaweed",
+      "name": "Seaweed",
+      "slot": "decoration",
+      "phase": "existing",
+      "ability": "Hide and seek",
+      "hint": "Ducks behind the leaves and peeks out.",
+      "trigger": "arriveAtProp",
+      "effect": "hide",
+      "durationSeconds": 3.4
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "slot": "decoration",
+      "phase": "existing",
+      "ability": "Catnap",
+      "hint": "Takes a nap. Tap the rock again to wake up.",
+      "trigger": "arriveAtProp",
+      "effect": "rest",
+      "durationSeconds": 4
+    },
+    {
+      "id": "fountain",
+      "name": "Bubble Fountain",
+      "slot": "decoration",
+      "phase": "existing",
+      "ability": "Bubble chase",
+      "hint": "Follows bubbles toward the surface.",
+      "trigger": "arriveAtProp",
+      "effect": "chase",
+      "durationSeconds": 2.5
+    },
+    {
+      "id": "oyster",
+      "name": "Pearl Oyster",
+      "ability": "Pearl harvest",
+      "hint": "Grows a pearl after three different activities. Visit to collect it.",
+      "effect": "harvest",
+      "durationSeconds": 2.0,
+      "anchor": [
+        16,
+        20
+      ],
+      "distinctActivities": 3,
+      "slot": "decoration",
+      "phase": "proposed",
+      "trigger": "arriveAtProp",
+      "cue": "After three different activities",
+      "anchorName": "pearl"
+    },
+    {
+      "id": "mirror",
+      "name": "Tide Mirror",
+      "ability": "Last look",
+      "hint": "Reflects the last pose before copying the new one.",
+      "effect": "rememberPose",
+      "durationSeconds": 2.4,
+      "anchor": [
+        15,
+        13
+      ],
+      "slot": "decoration",
+      "phase": "proposed",
+      "trigger": "arriveAtProp",
+      "cue": "When a swimmer poses",
+      "anchorName": "glass"
+    },
+    {
+      "id": "bed",
+      "name": "Shell Bed",
+      "ability": "Sweet dreams",
+      "hint": "Dreams of the last activity you suggested and tries it again after a full nap.",
+      "effect": "dream",
+      "durationSeconds": 6,
+      "anchor": [
+        16,
+        19
+      ],
+      "slot": "decoration",
+      "phase": "proposed",
+      "trigger": "arriveAtProp",
+      "cue": "After a full nap",
+      "anchorName": "sleeping surface"
+    },
+    {
+      "id": "camera",
+      "name": "Flash Clam",
+      "ability": "One shot",
+      "hint": "Saves one posed portrait. Collect it to make space for another.",
+      "effect": "portrait",
+      "durationSeconds": 2.5,
+      "anchor": [
+        13,
+        18
+      ],
+      "flashAnchor": [
+        16,
+        17
+      ],
+      "slot": "decoration",
+      "phase": "proposed",
+      "trigger": "arriveAtProp",
+      "cue": "When a swimmer poses at an empty clam",
+      "anchorName": "lens"
+    },
+    {
+      "id": "bubbler",
+      "name": "Bubbler",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Bubble beat",
+      "cue": "At the third bubble",
+      "hint": "Pip taps three bubbles in rhythm. The last pop plays a chord.",
+      "trigger": "arriveAtProp",
+      "effect": "playBeat",
+      "durationSeconds": 3,
+      "anchor": [
+        16,
+        15
+      ],
+      "anchorName": "nozzle"
+    },
+    {
+      "id": "ladder",
+      "name": "Ladder",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Top rung",
+      "cue": "At the top of the ladder",
+      "hint": "Pip hooks both knees over the top rung and hangs upside down.",
+      "trigger": "arriveAtProp",
+      "effect": "hang",
+      "durationSeconds": 3.5,
+      "anchor": [
+        15,
+        6
+      ],
+      "anchorName": "top rung"
+    },
+    {
+      "id": "duck",
+      "name": "Rubber Duck",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Duck parade",
+      "cue": "On a short swim",
+      "hint": "Pip tows the duck on a little lap. It bobs back to its spot.",
+      "trigger": "arriveAtProp",
+      "effect": "tow",
+      "durationSeconds": 4,
+      "anchor": [
+        16,
+        22
+      ],
+      "anchorName": "duck body"
+    },
+    {
+      "id": "lamp",
+      "name": "Pearl Lamp",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Night light",
+      "cue": "At each visit",
+      "hint": "Pip taps the pearl to switch a soft pool of light on or off.",
+      "trigger": "arriveAtProp",
+      "effect": "toggleGlow",
+      "durationSeconds": 1.5,
+      "anchor": [
+        16,
+        17
+      ],
+      "anchorName": "light"
+    },
+    {
+      "id": "plant",
+      "name": "Potted Kelp",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Tiny tenant",
+      "cue": "When the leaves rustle",
+      "hint": "Pip brushes the leaves and a tiny seahorse peeks out of the pot.",
+      "trigger": "arriveAtProp",
+      "effect": "peek",
+      "durationSeconds": 2.8,
+      "anchor": [
+        19,
+        19
+      ],
+      "anchorName": "pot lip"
+    },
+    {
+      "id": "desk",
+      "name": "Writing Desk",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Doodle",
+      "cue": "After a quiet moment",
+      "hint": "Pip doodles a favorite object and leaves the sketch on the desk.",
+      "trigger": "arriveAtProp",
+      "effect": "doodle",
+      "durationSeconds": 4,
+      "anchor": [
+        16,
+        30
+      ],
+      "anchorName": "floor contact"
+    },
+    {
+      "id": "carpet",
+      "name": "Carpet",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Tiptoe",
+      "cue": "On a walk across the rug",
+      "hint": "Pip tiptoes across the rug, leaving tiny prints that slowly fade.",
+      "trigger": "arriveAtProp",
+      "effect": "tiptoe",
+      "durationSeconds": 3,
+      "anchor": [
+        16,
+        30
+      ],
+      "anchorName": "floor contact"
+    },
+    {
+      "id": "bookshelf",
+      "name": "Bookshelf",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Story time",
+      "cue": "When Pip opens a book",
+      "hint": "Pip reads a page and imagines a pirate ship in a thought bubble.",
+      "trigger": "arriveAtProp",
+      "effect": "read",
+      "durationSeconds": 4.5,
+      "anchor": [
+        16,
+        30
+      ],
+      "anchorName": "floor contact"
+    },
+    {
+      "id": "beanbag",
+      "name": "Beanbag",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Spring back",
+      "cue": "After landing on the cushion",
+      "hint": "Pip sinks into the beanbag until only a tuft of hair shows, then pops out.",
+      "trigger": "arriveAtProp",
+      "effect": "bounce",
+      "durationSeconds": 2.6,
+      "anchor": [
+        16,
+        30
+      ],
+      "anchorName": "floor contact"
+    },
+    {
+      "id": "couch",
+      "name": "Couch",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Scoot over",
+      "cue": "When someone joins",
+      "hint": "Pip stretches out, then scoots over to make room for a friend.",
+      "trigger": "arriveAtProp",
+      "effect": "lounge",
+      "durationSeconds": 5,
+      "anchor": [
+        16,
+        30
+      ],
+      "anchorName": "floor contact"
+    },
+    {
+      "id": "tide",
+      "name": "Tide Suit",
+      "slot": "outfit",
+      "phase": "proposed",
+      "ability": "Bubble Ride",
+      "hint": "Rides a bubble after a fountain visit.",
+      "trigger": "completeProp",
+      "requiresProp": "fountain",
+      "effect": "ride",
+      "durationSeconds": 1.4
+    },
+    {
+      "id": "slicker",
+      "name": "Rain Slicker",
+      "slot": "outfit",
+      "phase": "proposed",
+      "ability": "Rain Dance",
+      "hint": "Shakes off a tiny shower after hide-and-seek.",
+      "trigger": "completeProp",
+      "requiresProp": "seaweed",
+      "effect": "shower",
+      "durationSeconds": 1.2
+    },
+    {
+      "id": "courier",
+      "name": "Courier Coat",
+      "slot": "outfit",
+      "phase": "proposed",
+      "ability": "Postcard",
+      "hint": "Sketches the room while resting on a rock.",
+      "trigger": "arriveAtProp",
+      "requiresProp": "rock",
+      "effect": "sketch",
+      "durationSeconds": 1.6
+    },
+    {
+      "id": "key",
+      "name": "Shell Key",
+      "slot": "gear",
+      "phase": "visits",
+      "ability": "Shell match",
+      "hint": "Opens one matching shell chest.",
+      "trigger": "inspectChest",
+      "effect": "openChest",
+      "consumedOnSuccess": true
+    },
+    {
+      "id": "satchel",
+      "name": "Bubble Satchel",
+      "slot": "gear",
+      "phase": "visits",
+      "ability": "Safe return",
+      "hint": "Floats one fragile find safely home.",
+      "trigger": "collectFragile",
+      "effect": "floatFind",
+      "consumedOnSuccess": false
+    }
+  ]
+}

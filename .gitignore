@@ -1,0 +1,10 @@
+# macOS and per-user Xcode state
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# Local build and test output
+DerivedData/
+.build/
+build/
+*.xcresult/

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" shape-rendering="crispEdges">
+<g id="tide">
+<path fill="#352951" d="M15 20h1v1h-1ZM24 20h1v1h-1ZM14 21h1v1h-1ZM25 21h1v1h-1ZM14 22h1v1h-1ZM25 22h1v1h-1ZM16 23h1v1h-1ZM16 24h1v1h-1ZM16 26h1v1h-1ZM16 27h1v1h-1ZM22 27h2v1h-2ZM15 28h1v1h-1ZM24 28h1v1h-1ZM15 29h1v1h-1ZM19 29h2v1h-2ZM24 29h1v1h-1Z"/>
+<path class="cloth1" fill="#0b7689" d="M16 20h1v1h-1ZM18 20h4v1h-4ZM23 20h1v1h-1ZM19 21h2v1h-2ZM24 21h1v1h-1ZM23 23h1v1h-1ZM17 24h1v1h-1ZM23 24h1v1h-1ZM16 25h1v1h-1ZM22 25h2v1h-2ZM22 26h2v1h-2ZM19 28h2v1h-2ZM22 28h2v1h-2ZM16 29h2v1h-2ZM22 29h2v1h-2Z"/>
+<path class="cloth3" fill="#a4f6df" d="M17 20h1v1h-1ZM22 20h1v1h-1ZM17 21h1v1h-1ZM22 21h1v1h-1ZM15 22h1v1h-1ZM18 22h1v1h-1ZM21 22h1v1h-1ZM24 22h1v1h-1ZM19 23h2v1h-2ZM17 26h5v1h-5ZM16 28h1v1h-1ZM21 28h1v1h-1Z"/>
+<path class="cloth2" fill="#16b8b9" d="M15 21h2v1h-2ZM18 21h1v1h-1ZM21 21h1v1h-1ZM23 21h1v1h-1ZM16 22h2v1h-2ZM19 22h2v1h-2ZM22 22h2v1h-2ZM17 23h2v1h-2ZM21 23h2v1h-2ZM18 24h5v1h-5ZM17 25h5v1h-5ZM17 27h5v1h-5ZM17 28h2v1h-2ZM18 29h1v1h-1ZM21 29h1v1h-1Z"/>
+</g>
+</svg>
