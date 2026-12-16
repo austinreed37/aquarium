@@ -66,6 +66,8 @@ For a physical device, select a signing team on both targets and register a uniq
 
 ## Working with Codex
 
+Every Aquarium chat starts with `ruby Tools/team.rb status`. Double-click [Open Team Board.command](Design/Agents/Open%20Team%20Board.command) to see assignments, blocked work, Git checkouts, recent handoffs and [project memory](Design/Agents/Memory.md). The [team board guide](Design/Agents/README.md#shared-memory-and-team-board) explains which updates are shared.
+
 Open this folder in Codex and describe all your ideas in one message. For example, “Make straight hallways quick to place, let me bend the last room, and give the duck a bubble trail.” The [coordinator](AGENTS.md) groups related changes, assigns one writer per file and checks the combined result. See [how the hallway example works](Design/Agents/README.md) for conflict resolution and a runnable plan.
 
 Parallel builds use [isolated worktrees and local checkpoints](Design/Agents/README.md#worktrees-and-checkpoints). The main checkout stays available for integration. Ask the coordinator to recover a file by feature and approximate time.

@@ -80,11 +80,36 @@ For a real prompt, send a fresh JSON array on stdin to `ruby Tools/agent_plan.rb
 - **writes** lists exact project-relative output files. Include tests, previews, deleted paths and both ends of renames. Use canonical paths without globs or aliases. An empty list means read-only unless a generator is declared.
 - **reads** lists files that must be stable before work starts. Two readers can proceed together. Readers wait for writers. **after** names prerequisite task IDs for dependencies beyond files.
 - **rules** maps a shared decision key to a short string. Use the same key for the same question, even across different files. Conflicting values halt that plan with both task names. Resolve the meaning before revising the plan. If a decision is pending, schedule the independent subset separately.
-- **generate** lists any of `compile_wardrobe`, `objects` or `furniture`. The planner reserves their current inputs and outputs. Add new assets explicitly and update the inventory when changing a generator. Back up manual exports before regenerating. A single owner must reconcile manual and generated edits.
+- **generate** lists any of `compile_wardrobe`, `objects`, `coastal` or `furniture`. The planner reserves their current inputs and outputs. Add new assets explicitly and update the inventory when changing a generator. Back up manual exports before regenerating. A single owner must reconcile manual and generated edits.
 
 Two writers of the same file become one assignment, including indirect overlaps. Mutual file dependencies also become one assignment. The first listed member owns the whole group. Honor explicit `after` order inside it. Circular explicit prerequisites need a new plan. Run only as many groups concurrently as available slots permit.
 
-**Keep one coordinator per checkout.** Separate chats cannot see each other's schedules. Fold new requests into the active chat when possible. If an independent checkout is needed, coordinate the integration base first. Check `git status --short --branch` and preserve existing changes. Before the first commit, untracked files have no Git baseline. Copy affected files to a temporary directory before edits and compare them afterward. A plan alone cannot protect undeclared changes.
+## Shared memory and team board
+
+Start every project chat with `ruby Tools/team.rb status` from the checkout root. It reads [Memory.md](Memory.md) at the latest local main commit, scans the actual Git worktrees and lists open tasks and the last eight handoffs. Use `ruby Tools/team.rb json` for full history. Both are read-only. If a branch is behind, compare its code to current memory. Explicit corrections take priority. Cite the relevant source when changing a decision. Keep product choices, current behavior and unresolved proposals separate. The main coordinator updates Memory.md with verified changes and confirmed preferences. Avoid copying task history into it.
+
+Double-click [Open Team Board.command](Open%20Team%20Board.command) in Finder. Leave its Terminal window open for live Git and age updates. Control-C stops polling. No server or account is required. Each successful task change also republishes the shared local HTML. The board shows reported work and Git state, including changes that have no claim. It cannot observe unreported conversations or stop editors outside this workflow.
+
+### Reserve before writing
+
+Keep one coordinator per checkout. Check current assignments and uncommitted files before reserving a writer. Use the planner on the whole request, then claim each ready group in its assigned checkout using a unique ID. Include all writes and stable inputs, generators and shared rules. With no outputs or generators a task is read-only. Run each command below only for a real matching assignment, substituting its own details.
+
+```sh
+ruby Tools/team.rb claim <<'JSON'
+{"id":"duck-trail-01","owner":"Gameplay / Pip","title":"Give the duck a bubble trail","writes":["App/PropActions.swift"],"reads":["Shared/Tank.swift"],"note":"Check both orientations."}
+JSON
+ruby Tools/team.rb update <<'JSON'
+{"id":"duck-trail-01","owner":"Gameplay / Pip","revision":1,"phase":"review","note":"Both orientations checked. Waiting for tap review."}
+JSON
+```
+
+Claims are serialized across linked checkouts. The board rejects two writers in one checkout, overlapping outputs, changing another group's stable input and inconsistent shared rules. A rejected claim reserves nothing. Recheck status before retrying. Keep pending groups out of dispatch until their dependencies are ready.
+
+Updates require the same checkout, branch, exact owner and latest revision. The revision increments on each change. For a scope change, supply the entire replacement scope including reads, writes, generate and rules. Without any of those fields the reservation stays unchanged. Use active, blocked or review while holding scope. Use done after checking the result and recording the commit, or cancelled after preserving any unfinished work. These two phases release scope and capture the current branch tip. Never reuse a task ID.
+
+After two hours without an update a task is flagged stale. Verify that the previous writer stopped, inspect edits and reconcile first. The coordinator can then close the old task from its original checkout with the recorded owner and revision, and issue a new ID. These checks prevent accidents. They do not authenticate people. If a board write reports an error, reread status before retrying. The update may have succeeded before HTML rendering failed.
+
+All linked worktrees use the primary checkout's ignored `.build/team/` directory. Keep its state.json and board.lock intact. Never clear the directory to unblock work. A separate clone or machine has its own local board and receives committed memory through Git. For a missing or damaged board, reconcile open assignments and worktree changes before authorizing writes. Run `ruby Tests/TeamChecks.rb` and `ruby Tests/AgentPlanChecks.rb` to verify coordination.
 
 ## Worktrees and checkpoints
 
