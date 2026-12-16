@@ -86,6 +86,40 @@ Two writers of the same file become one assignment, including indirect overlaps.
 
 **Keep one coordinator per checkout.** Separate chats cannot see each other's schedules. Fold new requests into the active chat when possible. If an independent checkout is needed, coordinate the integration base first. Check `git status --short --branch` and preserve existing changes. Before the first commit, untracked files have no Git baseline. Copy affected files to a temporary directory before edits and compare them afterward. A plan alone cannot protect undeclared changes.
 
+## Worktrees and checkpoints
+
+Use the main Aquarium checkout for coordination, integration, the Idea Book and device builds. Keep one active writer per checkout. The initial branches are `codex/gameplay` and `codex/visuals` in `~/.codex/worktrees/<name>/Aquarium`. Use them for independent work. Keep the planner's single owner for overlaps, even across branches.
+
+1. Check `git worktree list --porcelain`, the current assignments, `git status --short --branch -uall` and `git rev-parse HEAD` in each checkout. Reserve a clean idle branch at the same verified commit as the other writers. If behind, fast-forward only when safe and idle. Preserve divergent branches. For additional capacity use a fresh name with `git worktree add -b codex/<name> ~/.codex/worktrees/<name>/Aquarium <verified-commit>` and attach it to the coordinating Codex chat.
+2. Give each writer its absolute root and branch. Require confirmation of the root, branch and commit in that directory. Keep every command and edit there. Use separate temporary outputs. If a writer cannot access the assigned checkout, stop that assignment until it can. Never substitute the main checkout.
+3. At each completed build wave the coordinator compares all paths, including generated outputs and new files, to the plan. With clean initial staging, stage only reviewed paths. Check the staged diff and `git diff --cached --check`, run the relevant checks on that exact version and confirm the index and inputs have not changed before committing locally. Preserve any unexpected changes and replan. Skip empty commits. Never push automatically.
+4. Integrate one reviewed commit or branch at a time. Compare the actual changes since the common base with changes already integrated, including shared rules and tests. Recheck consumers when the base advances. Resolve conflicts on an integration branch before advancing main. Verify the combined result. Never auto-reset, force checkout, remove an active worktree or merge recovery history into main.
+
+### Recovery between milestones
+
+For builds the coordinator starts `ruby Tools/checkpoints.rb watch` in an interactive terminal at the checkout root before editing. Keep the terminal open. The [watcher](../../Tools/checkpoints.rb) saves on startup, every five minutes while the session is active, and once more on Return. From the primary checkout it covers all registered worktrees. From a linked checkout it covers just that checkout. Check the startup message and any errors. There is no always-on background job. For manual work start the same command, or use `ruby Tools/checkpoints.rb save` for a single snapshot and `ruby Tools/checkpoints.rb sweep` from the primary root for all of them.
+
+Snapshots record working bytes and deletions of paths already in HEAD. This includes incomplete edits and any sensitive data typed into tracked files. New paths, even staged additions, wait for a reviewed commit. The real index and branch tips stay in place. Clean, unchanged, detached, sparse, conflicted and busy checkouts are skipped. Recovery history stays local under `refs/aquarium/checkpoints/<branch>` until deliberately removed. It is unverified and can grow with repeated binary edits. A normal push of main does not back it up.
+
+To inspect and recover, list the refs and use a snapshot hash from the relevant branch. The example writes a separate copy for comparison. For a deleted file, pick an earlier snapshot or its recorded base.
+
+```sh
+git for-each-ref --format='%(refname) %(committerdate:iso8601)' refs/aquarium/checkpoints/
+snapshot=refs/aquarium/checkpoints/codex/gameplay
+git log --first-parent --oneline --grep='^Recovery for ' "$snapshot"
+copy=$(mktemp -d) && git show "$snapshot:App/TankMotion.swift" > "$copy/TankMotion.swift"
+```
+
+### Commit protection
+
+The local [post-commit hook](../../Tools/checkpoint-post-commit) saves a reference to each commit that runs it, including amendments, in all linked checkouts. A branch deletion leaves those commits recoverable. This also retains any accidentally committed data locally. A milestone records a commit, with no claim about tests. This command lists the most recent milestones first.
+
+```sh
+git for-each-ref --sort=-committerdate --format='%(objectname:short) %(committerdate:iso8601) %(subject)' refs/aquarium/milestones/
+```
+
+To inspect a commit without changing the current checkout, use `git show` with its hash. For a fresh clone, check `git config --get core.hooksPath` and existing hooks first. With default hooks and no existing post-commit hook, install from the primary checkout using `install -m 755 Tools/checkpoint-post-commit .git/hooks/post-commit`. The installed copy is independent of branch edits. To disable it, confirm it matches the supplied file and move it outside the hooks directory. Run `ruby Tests/CheckpointChecks.rb` for disposable recovery tests.
+
 ## Integration checks
 
 Use the [README commands](../../README.md#verify-changes) for the affected areas. Check what changed together, including interactions between ideas.

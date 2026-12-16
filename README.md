@@ -68,6 +68,8 @@ For a physical device, select a signing team on both targets and register a uniq
 
 Open this folder in Codex and describe all your ideas in one message. For example, “Make straight hallways quick to place, let me bend the last room, and give the duck a bubble trail.” The [coordinator](AGENTS.md) groups related changes, assigns one writer per file and checks the combined result. See [how the hallway example works](Design/Agents/README.md) for conflict resolution and a runnable plan.
 
+Parallel builds use [isolated worktrees and local checkpoints](Design/Agents/README.md#worktrees-and-checkpoints). The main checkout stays available for integration. Ask the coordinator to recover a file by feature and approximate time.
+
 ## Project map
 
 - App/DressingRoom.swift edits a draft. Shared/Appearance.swift and Shared/ResidentSprite.swift compose the same 40 × 40 sprite in the editor, aquarium and widget. Art/Swimmer.png is the reference for Finn’s resting pose. After editing Design/Art/Layers, run `ruby Tools/compile_wardrobe.rb` to rebuild Shared/WardrobePixels.swift.

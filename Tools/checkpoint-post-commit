@@ -1,0 +1,6 @@
+#!/bin/sh
+# Preserve the actual commit, even after a branch is deleted or amended.
+# Never stage, commit or push from this hook.
+set -eu
+oid=$(git rev-parse --verify HEAD)
+git update-ref "refs/aquarium/milestones/$oid" "$oid"
