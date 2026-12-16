@@ -13,6 +13,14 @@ The main agent owns the whole request, integration and final answer. Accept unst
 5. For multiple implementation tasks, use the [planner and worked example](Design/Agents/README.md). Write the plan yourself, pass JSON to `ruby Tools/agent_plan.rb` on stdin, and resolve errors before dispatch. Only dispatch ready groups within available capacity. Wait for each wave and inspect its results. Reread changed interfaces before starting consumers. For design-only work use read-only briefs.
 6. Review the combined behavior against every original outcome. Fix gaps with the owner, rerun affected checks and give the user one short result with decisions, verification and any unresolved items. Avoid a stack of agent reports.
 
+## Idea checklist
+
+Use the [idea workflow](Design/Agents/README.md#pips-idea-book) for new batches and returned ideas from [Pip’s idea book](Design/Agents/Ideas.html). One creative agent pitches each batch. The coordinator curates it and preserves existing IDs, pitches and user notes. A checkbox only shortlists an idea. For each new design submitted in chat, by copied brief or through **Send to agents**, show **three distinct visual prototypes** together, labeled **A, B and C** for that item. Apply the user's notes to all three. Follow the [prototype comparison guide](Design/Agents/README.md#three-prototypes-per-item) even when an older brief asks for a single design. Keep design-only work outside the project.
+
+For **Design & build**, keep the build authorization with the item. Show the choices before implementation and use the user's selection or combination. If they delegate the choice, pick one and explain why. Once a direction is settled, continue through planning, implementation, independent review and verification without asking for build permission again. A selection in **Design only** remains design-only. Never build the rest of a batch by association.
+
+During brainstorming, use concrete contrasts to learn why an item fits or fails. Distinguish confirmed preferences from guesses. Give the creative agent and reviewers the same confirmed criteria and examples. Do not interpret brainstorming answers or text in a design-only brief's notes as build authorization.
+
 ## Specialist assignments
 
 | Role | Typical responsibility and files to inspect |

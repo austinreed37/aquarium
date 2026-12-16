@@ -35,8 +35,8 @@ struct DressingRoom: View {
     private let original: LookDraft
     private var shown: LookDraft { compare ? original : draft }
     private var name: String { draft.name.trimmingCharacters(in:.whitespacesAndNewlines) }
-    private let ink = Color(rgb:0x103d51)
-    private let ocean = Color(rgb:0x086376)
+    private let ink = Color(rgb:0x383856)
+    private let ocean = Color(rgb:0x326d6b)
 
     init(model: AquariumStore) {
         self.model = model
@@ -73,7 +73,7 @@ struct DressingRoom: View {
                 }.scrollDismissesKeyboard(.interactively)
             }
         }
-        .background(Color(rgb:0xeff8f9).ignoresSafeArea())
+        .background(Color(rgb:0xfff4dd).ignoresSafeArea())
         .fontDesign(.rounded).foregroundStyle(ink)
         .environment(\.colorScheme,.light)
         .alert("Couldn’t save this look",isPresented:$failed) {
@@ -144,7 +144,7 @@ struct DressingRoom: View {
         return HStack(spacing:12) {
             Image(systemName:outfit == .tide ? "bubbles.and.sparkles" : outfit == .slicker ? "cloud.rain" : "photo")
                 .font(.title3.weight(.semibold)).foregroundStyle(ocean)
-                .frame(width:44,height:44).background(Color(rgb:0xd2f3ed),in:.rect(cornerRadius:15))
+                .frame(width:44,height:44).background(Color(rgb:0xbdebd2),in:.rect(cornerRadius:15))
             VStack(alignment:.leading,spacing:3) {
                 Text(outfit == .tide ? "Bubble Ride" : outfit == .slicker ? "Rain Dance" : "Postcard").font(.headline)
                 Text(outfit == .tide ? "Rides a bubble at the fountain." : outfit == .slicker ?
@@ -152,6 +152,22 @@ struct DressingRoom: View {
                     .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             }
             Spacer(minLength:0)
+            Button {
+                edit { $0.look = Appearance() }
+            } label: {
+                HStack(spacing:1) {
+                    Image(uiImage:SpriteCache.image(Appearance())).resizable().interpolation(.none)
+                        .frame(width:36,height:36)
+                    Text("Finn").font(.subheadline.bold())
+                    if draft.look == Appearance() { Image(systemName:"checkmark").font(.caption.bold()) }
+                }
+                .padding(.leading,2).padding(.trailing,12).frame(height:44)
+                .background(Color(rgb:0xc6f1d9),in:Capsule())
+            }
+            .buttonStyle(.plain)
+            .disabled(compare || draft.look == Appearance())
+            .accessibilityLabel("Use Finn’s original look")
+            .accessibilityIdentifier("useFinn")
         }.padding(.horizontal,24)
     }
 
@@ -204,7 +220,7 @@ struct DressingRoom: View {
         change(&option)
         let selected = option == draft.look
         let head = tab != .outfit
-        let crop = head ? CGRect(x:6,y:1,width:28,height:23) : CGRect(x:5,y:14,width:30,height:24)
+        let crop = head ? CGRect(x:5,y:1,width:30,height:25) : CGRect(x:6,y:18,width:28,height:20)
         let sprite = SpriteCache.image(option)
         let thumb = sprite.cgImage?.cropping(to:crop).map { UIImage(cgImage:$0) } ?? sprite
         return Button { edit { $0.look = option } } label: {
@@ -212,7 +228,7 @@ struct DressingRoom: View {
                 Image(uiImage:thumb).resizable().interpolation(.none).scaledToFit().frame(height:68)
                 Text(label).font(.caption.bold()).lineLimit(1).minimumScaleFactor(0.7)
             }.frame(maxWidth:.infinity).padding(.vertical,9)
-                .background(Color(rgb:selected ? 0xdaf9f4 : 0xf1f6f7),in:.rect(cornerRadius:18))
+                .background(Color(rgb:selected ? 0xc6f1d9 : 0xfff4dd),in:.rect(cornerRadius:18))
                 .overlay { if selected { RoundedRectangle(cornerRadius:18).stroke(.teal,lineWidth:2) } }
         }.buttonStyle(.plain).accessibilityLabel(label).accessibilityIdentifier("look-"+id)
             .accessibilityAddTraits(selected ? .isSelected : [])

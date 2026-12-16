@@ -4,6 +4,38 @@ Open the Aquarium project at its root and describe the change in your own words.
 
 > Let me drop three little rooms in a straight line with one tap. Actually I need to bend the last one around a corner too. Don't leave half a hallway if the bend won't fit. Make Pip hesitate at the turn. Also the duck needs a bubble trail.
 
+## Pip’s idea book
+
+Double-click [Open Idea Book.command](Open%20Idea%20Book.command) on the Mac. Keep its Terminal window open while using the [connected checklist](http://127.0.0.1:48271/). Check one idea, add notes, choose **Design only** or **Design & build**, then press **Send to agents**. Builds ask for confirmation. The Aquarium chat receives that item and coordinates the specialists. Read their combined reply there.
+
+The [offline copy](Ideas.html) still supports **Copy brief**. Browsers store these two checklists separately. To bring existing notes across, click **Back up** on the old page, then **Restore** on the connected one. Checking, editing and restoring are local. Build choices reset on reload.
+
+### Three prototypes per item
+
+Each submitted design gets its own side-by-side comparison in the Aquarium chat. For example, “B01 B with C’s feet” combines two versions of the same chair. A follow-up selection continues that design without restarting the comparison.
+
+- Show three actual visual mockups labeled A, B and C. Vary the silhouette, construction or arrangement enough to distinguish them even in grayscale. Keep the defining features and requested edits in all three.
+- Use the same isometric angle, lighting, pixel scale and viewing size. Compare against the current scale lineup and show Pip or familiar furniture for scale. Keep decorative requests focused on appearance.
+- The coordinator presents the comparison in chat using temporary previews. Leave the repository and game assets untouched during design. A shortlist check alone never requests prototypes.
+- For **Design only**, return the comparison and keep any selection as design feedback. For **Design & build**, use the chosen direction or combination for implementation. If the user delegates the choice, show all three and build the recommended one. Keep approval and selections separate for each item.
+
+### Delivery
+
+**Queued** means Codex accepted the message. Chat replies confirm work. If the CLI cannot wake the chat, the launcher opens the chat for you. Check the queue there. If delivery is uncertain, check the chat before changing the notes. An identical submission checks the existing receipt. Changing the notes or mode creates a new submission.
+
+The local helper uses the signed-in Codex CLI and a fixed chat ID in the ignored file `.build/idea-book-thread`. Only the coordinator should pair this checkout. If that file is missing, ask the coordinator in the intended Aquarium chat to recreate it with its own thread ID and restart the launcher. Keep one coordinator per checkout. Receipt files in `.build/idea-book-receipts` contain a delivery state keyed by a hash of the chat and brief. Clearing those files removes duplicate protection. Stop the helper with Control-C in its Terminal window.
+
+### How the coordinator handles ideas
+
+1. **New batch.** On a request like “more ideas” or “a batch about nighttime,” assign one read-only creative lead. Compare the current game, concept, abilities, prior batches and user feedback. Pitch distinct interactions with a visible payoff. Include a trigger and limit for perks, a tell and free counter for traps, and the scope of any practice experiment. Default to four objects, three traps, three outfits and two surprises unless the user gives a focus or count. Have a reviewer flag duplicates, hidden costs and impossible interactions. Append accepted pitches to `ideas` in `Ideas.html`. Use the next unused batch letter and two-digit numbers. Keep old IDs and pitches intact so saved notes and earlier briefs still resolve. Never place private notes into the catalog.
+2. **One return.** Match the ID against the catalog, or match an unambiguous name. Keep the returned pitch and notes verbatim in the working brief. Include corrections from this chat. A repeat ID revises the same design. Isolate other selections, avoid duplicate builds and respect explicit changes of scope. Resolve contradictions under the coordinator rules. A design request stays read-only even if the pitch describes implementation.
+3. **Parallel design.** Send the same ID, notes, mode and acceptance cases to independent read-only specialists. Gameplay covers the player's choice, Pip's agency, tradeoffs and counterplay. Art and animation cover silhouette, scale, contact, timing, interruption and Reduce Motion. Mechanics covers triggers, state, limits, save compatibility and tests. Add scene, level, editor, wardrobe, social, widget and verification roles where relevant. The coordinator settles overlaps and gives every consumer the same decisions. Present the three prototypes together using the comparison guide above. Check each against the user’s notes.
+4. **Build.** For an authorized build with a chosen direction, continue with the planner below. Assign writers for assets, animation, mechanics and other affected areas. Recheck shared interfaces between waves. Keep practice trips deterministic and isolated from live saves, networking and wallets unless the request expands scope. Require an independent review, run relevant checks and report the ID, changes, results and any gaps. A later “build A03” in this chat uses the latest agreed A03 design.
+
+For example, A06 needs a free bypass. Reject placement on the only route. Verify one two-second hug per run and the same outcome when repeating the same practice plan. A08 changes the minimum delay before algae regrows, not the exact moment it returns. The concept and abilities catalog propose different gear limits. A single outfit does not decide how many travel items a future visitor can pack.
+
+Run `node Tests/IdeaChecks.js` with Playwright and Chrome available to check the offline and connected workflows. Tests use an isolated queue. To check the handoff, shortlist two IDs with different notes, return only the second for design, then correct it. Only the second should reach specialists. Verify its A, B and C previews honor the notes, all briefs include the correction and no game files change.
+
 ## How this prompt gets split
 
 The coordinator keeps four outcomes in view. A straight hallway is quick to place, the last room can turn, Pip reacts to the turn, and the duck has a trail. The “no half hallway” constraint applies to both layouts. The following is a worked design, not a shipped feature.

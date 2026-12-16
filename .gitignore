@@ -8,3 +8,14 @@ DerivedData/
 .build/
 build/
 *.xcresult/
+
+# Local credentials, signing material and Supabase CLI state
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.local.xcconfig
+/supabase/.temp/
+/supabase/.branches/

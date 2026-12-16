@@ -1,8 +1,8 @@
 # What Pip can do
 
-**In the app · 3 outfits and 17 decorations**
+**In the app · 3 outfits and 26 decorations**
 
-Each outfit gives Pip one signature interaction. The player picks a look and offers an opportunity by placing a familiar object. Pip decides when to visit it. The Swift app includes local reactions for all 17 decorations and visual effects for the outfits. The mirror, lamp, bed and oyster remember events during the current session. The clam print, pearl and postcard are temporary visuals.
+Each outfit gives Pip one signature interaction. The player picks a look and offers an opportunity by placing a familiar object. Pip decides when to visit it. The Swift app includes local reactions for all 26 decorations and visual effects for the outfits. The mirror, lamp, bed and oyster remember events during the current session. The clam print, pearl and postcard are temporary visuals.
 
 The detailed rules below also describe future work, including persistent memories, collectible prints, currency, travel gear and friend visits.
 
@@ -37,6 +37,17 @@ Place any of these in a room or alcove. Each activity can happen on its own. The
 | **Bookshelf** | Story time | Pip reads a page and imagines a pirate ship in a thought bubble. |
 | **Beanbag** | Spring back | Pip sinks into the beanbag until only a tuft of hair shows, then pops out. |
 | **Couch** | Scoot over | Pip stretches out, then scoots over to make room for a friend. |
+| **Scallop Armchair** | Settle in | Pip crosses his ankles or puts his feet up on a nearby stool. |
+| **Tidepool Coffee Table** | Peer through | Pip peers through the sea glass at the starfish below. |
+| **Fishbowl TV** | Watch TV | Pip watches the glowing bowl from a seat facing it when one is available. |
+| **Buoy Footstool** | Bounce | Pip bounces onto the cushion and settles in. |
+| **Seahorse Nightstand** | Rummage | Pip checks the drawer without moving your things. |
+| **Jellyfish Reading Nook** | Cozy read | Pip opens a book under the bell. A nearby lamp lights the pages. |
+| **Sand Dollar Rug** | Sand angel | Pip stretches out to make a sand angel. |
+| **Crabfoot Tub** | Bubble bath | Pip soaks in the foam with a rubber duck if one is nearby. |
+| **Sailboat Hamper** | Sock toss | Pip tosses a sock into the little sailboat. |
+
+A footstool belongs in front of the armchair or couch. Aim the seat and TV toward each other. Pip notices a nightstand by the bed, books and a lamp by the nook, and a duck by the bath. Keep each pair in the same room and on the same floor. Interaction times in the catalog are base durations. Repeated requests build favorites for that Pip. The new pieces grant no stat bonuses.
 
 The Bubbler is a musical toy. The original Bubble Fountain still gives Pip a way to chase bubbles and perform the Tide Suit trick. The couch works solo as a place to lounge. Sharing the cushion becomes possible with a second resident or visitor.
 
@@ -65,9 +76,9 @@ Let players choose one piece of travel gear. A selected piece occupies one of th
 
 ## For implementation
 
-- [Catalog.json](Catalog.json) supplies stable IDs, short creator copy, triggers and timings. All 17 decoration IDs match the app’s Swift enum. Object anchors are zero-based [x, y] pixels from the top left of a 32 × 32 sprite. Read `anchorName` to distinguish a prop feature from a floor contact point. The extra camera anchor marks the glint.
+- [Catalog.json](Catalog.json) supplies stable IDs, short creator copy, triggers and timings. All 26 decoration IDs match the app’s Swift enum. Object anchors are zero-based [x, y] pixels from the top left of a 32 × 32 sprite. Read `anchorName` to distinguish a prop feature from a floor contact point. The extra camera anchor marks the glint.
 - For the oyster, count distinct completed decoration IDs other than the oyster itself, including autonomous visits. Keep progress with that oyster through moves. Reset only when its pearl leaves. The bed’s remembered suggestion belongs to the swimmer. A dream never counts as another player instruction.
 - Emit `arriveAtProp` once when Pip reaches the object, including on autonomous visits. Emit `completeProp` once on natural completion. Interrupted visits skip remaining effects. Guard each event with the visit ID, freeze the outfit at visit start, and never replay rewards when redrawing a widget.
 - The trick durations are 1.4 s for the ride, 1.2 s for the shower and 1.6 s for the sketch. Run the sketch inside the nap. In Reduce Motion, use one static bubble, droplet cluster or sketch instead.
 - For a friend visit, record the gear activation, affected item ID and outcome together. The caller updates inventory, marks the gear spent for this trip and records the event. A replay reads the outcome without spending anything again.
-- [CheckAbilities.swift](CheckAbilities.swift) is a standalone Swift lookup example. Run `swift CheckAbilities.swift` from this directory to decode the catalog and check 39 interactions. The sample covers lookup for every object, gear eligibility and the four memory interactions in one household with one of each object. Animation, persistence and multiplayer are outside this design prototype.
+- [CheckAbilities.swift](CheckAbilities.swift) is a standalone Swift lookup example. Run `swift CheckAbilities.swift` from this directory to decode the catalog and check 48 interactions. The sample covers lookup for every object, gear eligibility and the four memory interactions in one household with one of each object. Animation, persistence and multiplayer are outside this design prototype.

@@ -12,6 +12,12 @@ module AgentPlan
     when 'compile_wardrobe'
       layers = Dir.glob(File.join(__dir__, '../Design/Art/Layers/*.svg'))
       [[script] + layers.map { |p| "Design/Art/Layers/#{File.basename(p)}" }, ['Shared/WardrobePixels.swift']]
+    when 'coastal'
+      dir = 'Design/Isometric/Furniture'
+      names = %w[armchair table tv stool nightstand nook rug tub hamper]
+      outputs = names.flat_map { |id| ["Art/prop-#{id}.png", "#{dir}/#{id}.svg"] }
+      [[script, 'Tools/room_art.rb', 'Tools/lounge.rb', 'Tools/study.rb', 'Tools/bath.rb'],
+       outputs + ["#{dir}/Coastal.png", "#{dir}/Coastal.svg"]]
     when 'furniture', 'objects'
       furniture = name == 'furniture'
       directory = "Design/Isometric/#{name.capitalize}"
@@ -19,7 +25,7 @@ module AgentPlan
                           %w[duck lamp plant camera bubbler oyster seaweed fountain rock]
       sheets = furniture ? %w[Lineup.svg Lineup.png] : %w[Objects.svg Objects.png study.png]
       outputs = names.flat_map { |id| ["Art/prop-#{id}.png", "#{directory}/#{id}.svg"] }
-      [[script], outputs + sheets.map { |file| "#{directory}/#{file}" }]
+      [furniture ? [script, 'Tools/room_art.rb'] : [script], outputs + sheets.map { |file| "#{directory}/#{file}" }]
     else
       raise ArgumentError, "Unknown generator #{name}"
     end

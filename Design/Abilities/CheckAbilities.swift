@@ -6,7 +6,8 @@ struct Catalog: Decodable {
     enum Phase: String, Decodable { case existing, proposed, visits }
     enum Trigger: String, Decodable { case arriveAtProp, completeProp, inspectChest, collectFragile }
     enum Effect: String, Decodable { case hide, rest, chase, harvest, rememberPose, dream, portrait, ride, shower, sketch, openChest, floatFind
-        case playBeat, hang, tow, toggleGlow, peek, doodle, tiptoe, read, bounce, lounge }
+        case playBeat, hang, tow, toggleGlow, peek, doodle, tiptoe, read, bounce, lounge
+        case settle, inspect, watch, perch, rummage, cozyRead, sandAngel, bathe, toss }
     struct Item: Decodable {
         let id, name, ability, hint: String
         let slot: Slot
@@ -28,7 +29,8 @@ struct Catalog: Decodable {
         precondition(Set(items.map(\.id)).count == items.count)
         let props = Set(items.filter { $0.slot == .decoration }.map(\.id))
         let existing: Set<String> = ["seaweed", "rock", "fountain"]
-        precondition(props == existing.union(["oyster", "mirror", "bed", "camera", "bubbler", "ladder", "duck", "lamp", "plant", "desk", "carpet", "bookshelf", "beanbag", "couch"]))
+        precondition(props == existing.union(["oyster", "mirror", "bed", "camera", "bubbler", "ladder", "duck", "lamp", "plant", "desk", "carpet", "bookshelf", "beanbag", "couch",
+            "armchair", "table", "tv", "stool", "nightstand", "nook", "rug", "tub", "hamper"]))
         for item in items {
             precondition(![item.id, item.name, item.ability, item.hint].contains(""))
             switch item.slot {
@@ -178,4 +180,13 @@ precondition(catalog.propEffects(.arriveAtProp, prop: "carpet", outfit: nil) == 
 precondition(catalog.propEffects(.arriveAtProp, prop: "bookshelf", outfit: nil) == [.read])
 precondition(catalog.propEffects(.arriveAtProp, prop: "beanbag", outfit: nil) == [.bounce])
 precondition(catalog.propEffects(.arriveAtProp, prop: "couch", outfit: nil) == [.lounge])
-print("Catalog v\(catalog.version) passed for \(catalog.items.count) items and 39 interaction checks.")
+precondition(catalog.propEffects(.arriveAtProp, prop: "armchair", outfit: nil) == [.settle])
+precondition(catalog.propEffects(.arriveAtProp, prop: "table", outfit: nil) == [.inspect])
+precondition(catalog.propEffects(.arriveAtProp, prop: "tv", outfit: nil) == [.watch])
+precondition(catalog.propEffects(.arriveAtProp, prop: "stool", outfit: nil) == [.perch])
+precondition(catalog.propEffects(.arriveAtProp, prop: "nightstand", outfit: nil) == [.rummage])
+precondition(catalog.propEffects(.arriveAtProp, prop: "nook", outfit: nil) == [.cozyRead])
+precondition(catalog.propEffects(.arriveAtProp, prop: "rug", outfit: nil) == [.sandAngel])
+precondition(catalog.propEffects(.arriveAtProp, prop: "tub", outfit: nil) == [.bathe])
+precondition(catalog.propEffects(.arriveAtProp, prop: "hamper", outfit: nil) == [.toss])
+print("Catalog v\(catalog.version) passed for \(catalog.items.count) items and 48 interaction checks.")

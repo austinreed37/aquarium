@@ -35,6 +35,15 @@
 		67A8B3828B7DBAAA36DD9EAE /* prop-oyster.png in Resources */ = {isa = PBXBuildFile; fileRef = C4AA062AF1D7B685F771AECD /* prop-oyster.png */; };
 		6B1E3ECE5159889C27C9E798 /* OceanBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3CF77106DBD7AAA0A21352 /* OceanBackdrop.swift */; };
 		6C9C1130676976E940AF266C /* prop-couch.png in Resources */ = {isa = PBXBuildFile; fileRef = D3E9EF949D361516E6B08C93 /* prop-couch.png */; };
+		7AAD87D7E0F6CC898A2E2391 /* prop-armchair.png in Resources */ = {isa = PBXBuildFile; fileRef = 6705B3FFE65B4F6CC18BB75E /* prop-armchair.png */; };
+		C336972F7BBD1998BB9015F9 /* prop-table.png in Resources */ = {isa = PBXBuildFile; fileRef = 6DED055B49C608FBAD8E2800 /* prop-table.png */; };
+		280FB08DDA9F3CD95C14FB82 /* prop-tv.png in Resources */ = {isa = PBXBuildFile; fileRef = E9750B33E0642AFF4B4FFFB7 /* prop-tv.png */; };
+		F35BF05CE289BBAAF889A55C /* prop-stool.png in Resources */ = {isa = PBXBuildFile; fileRef = 3DD31C13CFDD1C1002452C6A /* prop-stool.png */; };
+		9E4306184FD8F891BFF25815 /* prop-nightstand.png in Resources */ = {isa = PBXBuildFile; fileRef = 94DB42978E8AB44666D7DB6B /* prop-nightstand.png */; };
+		DBF869896C8D075BE7EB032F /* prop-nook.png in Resources */ = {isa = PBXBuildFile; fileRef = EE1AD5E8D32E6747AA6C709B /* prop-nook.png */; };
+		C5BCE312E866CA56E8FD0DEA /* prop-rug.png in Resources */ = {isa = PBXBuildFile; fileRef = 93030BE2CF89CA5620061F50 /* prop-rug.png */; };
+		67B1E5C2B7A2B8C325948C44 /* prop-tub.png in Resources */ = {isa = PBXBuildFile; fileRef = 0004189D43362EFA4AEE7F90 /* prop-tub.png */; };
+		6DEB1227E49F72333FC4E09F /* prop-hamper.png in Resources */ = {isa = PBXBuildFile; fileRef = C95D338EED930AE87F0169FE /* prop-hamper.png */; };
 		6FB1667A3B45FFF4A6A932EA /* prop-duck.png in Resources */ = {isa = PBXBuildFile; fileRef = 87173B1CDC28E7FFB2165632 /* prop-duck.png */; };
 		715E3F6C1405E9244E42B191 /* prop-fountain.png in Resources */ = {isa = PBXBuildFile; fileRef = 400971CDE98526EA88BEAD36 /* prop-fountain.png */; };
 		71737591BE2EA65C89509234 /* prop-desk.png in Resources */ = {isa = PBXBuildFile; fileRef = 3A871A463CD731C4449BB30E /* prop-desk.png */; };
@@ -64,6 +73,15 @@
 		CA1DD0DF88290D8625F94765 /* prop-bookshelf.png in Resources */ = {isa = PBXBuildFile; fileRef = F8AD403F7FEBAA9944CFD0C9 /* prop-bookshelf.png */; };
 		CCA9E29BF1F86CA2573E5625 /* WidgetScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03253B03A3F0BC8C687C2989 /* WidgetScene.swift */; };
 		CE44B3FA760F4C80C89FAD0E /* prop-couch.png in Resources */ = {isa = PBXBuildFile; fileRef = D3E9EF949D361516E6B08C93 /* prop-couch.png */; };
+		D17E9A251104C9552D242432 /* prop-armchair.png in Resources */ = {isa = PBXBuildFile; fileRef = 6705B3FFE65B4F6CC18BB75E /* prop-armchair.png */; };
+		AB1129FC0F02C863E0A3E575 /* prop-table.png in Resources */ = {isa = PBXBuildFile; fileRef = 6DED055B49C608FBAD8E2800 /* prop-table.png */; };
+		F02D112592D6B8766D6E48C9 /* prop-tv.png in Resources */ = {isa = PBXBuildFile; fileRef = E9750B33E0642AFF4B4FFFB7 /* prop-tv.png */; };
+		371B7E994E91D55EC21E7A9B /* prop-stool.png in Resources */ = {isa = PBXBuildFile; fileRef = 3DD31C13CFDD1C1002452C6A /* prop-stool.png */; };
+		3D1237DDC3A5866CA9777219 /* prop-nightstand.png in Resources */ = {isa = PBXBuildFile; fileRef = 94DB42978E8AB44666D7DB6B /* prop-nightstand.png */; };
+		EC201E9912D38725DE91B528 /* prop-nook.png in Resources */ = {isa = PBXBuildFile; fileRef = EE1AD5E8D32E6747AA6C709B /* prop-nook.png */; };
+		8810D07DE5350426C13FDA9A /* prop-rug.png in Resources */ = {isa = PBXBuildFile; fileRef = 93030BE2CF89CA5620061F50 /* prop-rug.png */; };
+		F6BB43C4620ACCDD90AB9C45 /* prop-tub.png in Resources */ = {isa = PBXBuildFile; fileRef = 0004189D43362EFA4AEE7F90 /* prop-tub.png */; };
+		434B2732CF4EBBB1D494E59A /* prop-hamper.png in Resources */ = {isa = PBXBuildFile; fileRef = C95D338EED930AE87F0169FE /* prop-hamper.png */; };
 		D3DAE3C0F08F4C487637E978 /* OceanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C085BB47E83D82FE614493 /* OceanView.swift */; };
 		DA4B28628ACD2BDC94D0C544 /* prop-bed.png in Resources */ = {isa = PBXBuildFile; fileRef = 2087E6C7DC9E09344541467F /* prop-bed.png */; };
 		DC4CE6D043B7291E275D6232 /* prop-rock.png in Resources */ = {isa = PBXBuildFile; fileRef = 7638DEB2A2171B466CD69CC4 /* prop-rock.png */; };
@@ -72,6 +90,11 @@
 		E399F36C9297C4ADD26AFED8 /* PropActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E921BA27DCE53EF481C73A8C /* PropActions.swift */; };
 		E9E457802F55577853FB7F08 /* prop-bubbler.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FF1AD13A5956F278BF66B7F /* prop-bubbler.png */; };
 		EC3ADCFAD5E23D0B7223BB6E /* TankMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8841535A6631281F0DD8B4 /* TankMotion.swift */; };
+		93119040615D440282760A3B /* HomeRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB93A959C8F434388EEF919 /* HomeRecovery.swift */; };
+		95A4BB6E1B3B465CBC39D703 /* MultiplayerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7AB7870160462FABBAC86C /* MultiplayerPanel.swift */; };
+		4A6718185A7441349D8178C0 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACCE5DDF7504D1899764CE4 /* CloudSync.swift */; };
+		EE3DDED39DA04AB6B5C028F4 /* SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A97A0F51A444CFAA775E10 /* SupabaseClient.swift */; };
+		3B31687B406B4470A23611EE /* CloudSnapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC7A43CEA174E61B7FAAF34 /* CloudSnapshots.swift */; };
 		ECB504573F0CB9D598E6C5DE /* prop-ladder.png in Resources */ = {isa = PBXBuildFile; fileRef = EF56A21C73ABBE3DC6A07295 /* prop-ladder.png */; };
 		EF17AC5249AA3E5BF37627A1 /* prop-lamp.png in Resources */ = {isa = PBXBuildFile; fileRef = 9666C5378DF61DF78E4F1341 /* prop-lamp.png */; };
 		F64DBA9F9173823933610F84 /* Swimmer.png in Resources */ = {isa = PBXBuildFile; fileRef = B760D5B30F77645EBF2B65B8 /* Swimmer.png */; };
@@ -137,6 +160,11 @@
 		99A33E441F878E4BD78D93C8 /* AquariumUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AquariumUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9AC77C177854A98BCA7D0C50 /* HabitatView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HabitatView.swift; sourceTree = "<group>"; };
 		9E8841535A6631281F0DD8B4 /* TankMotion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TankMotion.swift; sourceTree = "<group>"; };
+		2CB93A959C8F434388EEF919 /* HomeRecovery.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeRecovery.swift; sourceTree = "<group>"; };
+		5A7AB7870160462FABBAC86C /* MultiplayerPanel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MultiplayerPanel.swift; sourceTree = "<group>"; };
+		AACCE5DDF7504D1899764CE4 /* CloudSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
+		B5A97A0F51A444CFAA775E10 /* SupabaseClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SupabaseClient.swift; sourceTree = "<group>"; };
+		9FC7A43CEA174E61B7FAAF34 /* CloudSnapshots.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CloudSnapshots.swift; sourceTree = "<group>"; };
 		9FA8A6444EA7E21BC3D68330 /* prop-mirror.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-mirror.png"; sourceTree = "<group>"; };
 		B760D5B30F77645EBF2B65B8 /* Swimmer.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Swimmer.png; sourceTree = "<group>"; };
 		C4AA062AF1D7B685F771AECD /* prop-oyster.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-oyster.png"; sourceTree = "<group>"; };
@@ -146,6 +174,15 @@
 		C9C61BB77DDB79E2A57C84BB /* AquariumStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AquariumStore.swift; sourceTree = "<group>"; };
 		CD379017A0951689BEB02EC2 /* Atmosphere.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Atmosphere.swift; sourceTree = "<group>"; };
 		D3E9EF949D361516E6B08C93 /* prop-couch.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-couch.png"; sourceTree = "<group>"; };
+		6705B3FFE65B4F6CC18BB75E /* prop-armchair.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-armchair.png"; sourceTree = "<group>"; };
+		6DED055B49C608FBAD8E2800 /* prop-table.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-table.png"; sourceTree = "<group>"; };
+		E9750B33E0642AFF4B4FFFB7 /* prop-tv.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-tv.png"; sourceTree = "<group>"; };
+		3DD31C13CFDD1C1002452C6A /* prop-stool.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-stool.png"; sourceTree = "<group>"; };
+		94DB42978E8AB44666D7DB6B /* prop-nightstand.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-nightstand.png"; sourceTree = "<group>"; };
+		EE1AD5E8D32E6747AA6C709B /* prop-nook.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-nook.png"; sourceTree = "<group>"; };
+		93030BE2CF89CA5620061F50 /* prop-rug.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-rug.png"; sourceTree = "<group>"; };
+		0004189D43362EFA4AEE7F90 /* prop-tub.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-tub.png"; sourceTree = "<group>"; };
+		C95D338EED930AE87F0169FE /* prop-hamper.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-hamper.png"; sourceTree = "<group>"; };
 		D45841914F51CE63299D08EA /* prop-plant.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = "prop-plant.png"; sourceTree = "<group>"; };
 		D8324AE0AAA95A0F53FCFF59 /* AquariumUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AquariumUITests.swift; sourceTree = "<group>"; };
 		DC8B1C4A3DAC64BA84DA9AC2 /* ResidentSprite.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResidentSprite.swift; sourceTree = "<group>"; };
@@ -271,6 +308,15 @@
 				C971C3562D7B34C864912C60 /* prop-camera.png */,
 				94F5D0C07F6E11CA44ACB470 /* prop-carpet.png */,
 				D3E9EF949D361516E6B08C93 /* prop-couch.png */,
+				6705B3FFE65B4F6CC18BB75E /* prop-armchair.png */,
+				6DED055B49C608FBAD8E2800 /* prop-table.png */,
+				E9750B33E0642AFF4B4FFFB7 /* prop-tv.png */,
+				3DD31C13CFDD1C1002452C6A /* prop-stool.png */,
+				94DB42978E8AB44666D7DB6B /* prop-nightstand.png */,
+				EE1AD5E8D32E6747AA6C709B /* prop-nook.png */,
+				93030BE2CF89CA5620061F50 /* prop-rug.png */,
+				0004189D43362EFA4AEE7F90 /* prop-tub.png */,
+				C95D338EED930AE87F0169FE /* prop-hamper.png */,
 				3A871A463CD731C4449BB30E /* prop-desk.png */,
 				87173B1CDC28E7FFB2165632 /* prop-duck.png */,
 				EF56A21C73ABBE3DC6A07295 /* prop-ladder.png */,
@@ -304,6 +350,11 @@
 				C9C61BB77DDB79E2A57C84BB /* AquariumStore.swift */,
 				13C085BB47E83D82FE614493 /* OceanView.swift */,
 				9E8841535A6631281F0DD8B4 /* TankMotion.swift */,
+				2CB93A959C8F434388EEF919 /* HomeRecovery.swift */,
+				5A7AB7870160462FABBAC86C /* MultiplayerPanel.swift */,
+				AACCE5DDF7504D1899764CE4 /* CloudSync.swift */,
+				B5A97A0F51A444CFAA775E10 /* SupabaseClient.swift */,
+				9FC7A43CEA174E61B7FAAF34 /* CloudSnapshots.swift */,
 				6B887E757940A67EDBE80BD6 /* ExpansionTools.swift */,
 				7CD882EA5E3111D049A3A93C /* DressingRoom.swift */,
 				E921BA27DCE53EF481C73A8C /* PropActions.swift */,
@@ -413,6 +464,15 @@
 				3B8DB60E75F1ECF7AA5B4850 /* prop-camera.png in Resources */,
 				B6F6CC9826CF2AF7476E5902 /* prop-carpet.png in Resources */,
 				6C9C1130676976E940AF266C /* prop-couch.png in Resources */,
+				7AAD87D7E0F6CC898A2E2391 /* prop-armchair.png in Resources */,
+				C336972F7BBD1998BB9015F9 /* prop-table.png in Resources */,
+				280FB08DDA9F3CD95C14FB82 /* prop-tv.png in Resources */,
+				F35BF05CE289BBAAF889A55C /* prop-stool.png in Resources */,
+				9E4306184FD8F891BFF25815 /* prop-nightstand.png in Resources */,
+				DBF869896C8D075BE7EB032F /* prop-nook.png in Resources */,
+				C5BCE312E866CA56E8FD0DEA /* prop-rug.png in Resources */,
+				67B1E5C2B7A2B8C325948C44 /* prop-tub.png in Resources */,
+				6DEB1227E49F72333FC4E09F /* prop-hamper.png in Resources */,
 				71737591BE2EA65C89509234 /* prop-desk.png in Resources */,
 				6FB1667A3B45FFF4A6A932EA /* prop-duck.png in Resources */,
 				3F31393A7646D218FF222F3A /* prop-ladder.png in Resources */,
@@ -446,6 +506,15 @@
 				3471D4B07667F117AD5183D6 /* prop-camera.png in Resources */,
 				BF7A058CCFC34D2D118C744E /* prop-carpet.png in Resources */,
 				CE44B3FA760F4C80C89FAD0E /* prop-couch.png in Resources */,
+				D17E9A251104C9552D242432 /* prop-armchair.png in Resources */,
+				AB1129FC0F02C863E0A3E575 /* prop-table.png in Resources */,
+				F02D112592D6B8766D6E48C9 /* prop-tv.png in Resources */,
+				371B7E994E91D55EC21E7A9B /* prop-stool.png in Resources */,
+				3D1237DDC3A5866CA9777219 /* prop-nightstand.png in Resources */,
+				EC201E9912D38725DE91B528 /* prop-nook.png in Resources */,
+				8810D07DE5350426C13FDA9A /* prop-rug.png in Resources */,
+				F6BB43C4620ACCDD90AB9C45 /* prop-tub.png in Resources */,
+				434B2732CF4EBBB1D494E59A /* prop-hamper.png in Resources */,
 				B070A7CB9E319495B7D9E84A /* prop-desk.png in Resources */,
 				5EFF51DE068AB51FAF92CF5F /* prop-duck.png in Resources */,
 				ECB504573F0CB9D598E6C5DE /* prop-ladder.png in Resources */,
@@ -471,6 +540,11 @@
 				B973CE7BDFB154E106191F6C /* AquariumStore.swift in Sources */,
 				D3DAE3C0F08F4C487637E978 /* OceanView.swift in Sources */,
 				EC3ADCFAD5E23D0B7223BB6E /* TankMotion.swift in Sources */,
+				93119040615D440282760A3B /* HomeRecovery.swift in Sources */,
+				95A4BB6E1B3B465CBC39D703 /* MultiplayerPanel.swift in Sources */,
+				4A6718185A7441349D8178C0 /* CloudSync.swift in Sources */,
+				EE3DDED39DA04AB6B5C028F4 /* SupabaseClient.swift in Sources */,
+				3B31687B406B4470A23611EE /* CloudSnapshots.swift in Sources */,
 				6B1E3ECE5159889C27C9E798 /* OceanBackdrop.swift in Sources */,
 				2E9290664E1FBE783FD88F60 /* ResidentSprite.swift in Sources */,
 				022C2D9594A16FEF714FCF3A /* Tank.swift in Sources */,
@@ -772,6 +846,8 @@
 		F968CC6496CC48CE815DEC7D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				AQUARIUM_SUPABASE_URL = "https://oubbvudslthoynsofnkp.supabase.co";
+				AQUARIUM_PUBLISHABLE_KEY = "sb_publishable_TZYLUKBIjD-3a7jPzsg9LA_9Fh4wY3Q";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;

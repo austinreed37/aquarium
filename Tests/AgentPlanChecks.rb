@@ -74,7 +74,7 @@ class AgentPlanChecks < Minitest::Test
 
   # Only run copies. The scripts write relative to their own parent folder.
   def test_output_lists_match_real_generators
-    %w[compile_wardrobe objects furniture].each do |name|
+    %w[compile_wardrobe objects furniture coastal].each do |name|
       inputs, outputs = AgentPlan.generator(name)
       Dir.mktmpdir do |dir|
         (inputs + outputs).each { |file| FileUtils.mkdir_p(File.dirname(File.join(dir, file))) }

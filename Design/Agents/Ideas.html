@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="bridge" content="">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip’s idea book · Aquarium</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#eff7f6;color:#123e4b;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main {max-width:1080px;margin:auto;padding:18px 26px 56px}
+button,select,textarea {font:inherit;color:inherit}
+button,select {border:1px solid #b5d2d3;background:#fff;cursor:pointer;font-size:14px;font-weight:600;border-radius:10px;padding:8px 12px;min-height:39px}
+button:enabled:hover,select:hover {border-color:#217b80;background:#dcf3ef}
+:focus-visible {outline:3px solid #0c819b;outline-offset:3px}
+.top,nav,.actions,.tools {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.top {justify-content:space-between;margin-bottom:16px}
+.brand,.meta {font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.6px}
+.brand {display:flex;align-items:center;gap:9px}
+.brand::before {content:'';background:url(../../Art/prop-duck.png) center 68% / 118px 118px;width:34px;height:32px;image-rendering:pixelated}
+#storage,footer {font-size:13px;color:#46656d}
+.tools button {background:transparent;border-color:#bbd4d3;min-height:34px;font-size:13px;padding:6px 10px}
+header {position:relative;isolation:isolate;border-radius:23px;padding:29px 34px 32px;overflow:hidden;color:white;background:linear-gradient(112deg,#083e54 16%,#076779 72%,#359c9e)}
+header p {max-width:min(64%,565px);color:#def7f4;margin:8px 0 0}
+h1 {font-size:clamp(33px,5vw,47px);line-height:1.1;letter-spacing:-1.7px;margin:0}
+.scene {position:absolute;z-index:-1;right:0;bottom:0;width:330px;height:100%;background:radial-gradient(ellipse at 55% 125%,#95e3cba6,transparent 68%)}
+.scene img {position:absolute;image-rendering:pixelated;bottom:-20px;width:192px}
+.scene .pip {width:120px;bottom:20px;right:113px}
+.scene .kelp {right:-33px;bottom:-28px}
+.scene .shell {right:159px;bottom:-30px}
+.scene i {position:absolute;top:20%;left:29%;width:12px;height:12px;border:2px solid #a5eeebbd;border-radius:50%;box-shadow:-18px 25px 0 -3px #a5eeeb9e,125px -11px 0 3px #a5eeeb44,111px 14px 0 -2px #a5eeebbd,-56px 14px 0 -4px #fff}
+nav {margin:21px 0 15px;gap:6px}
+nav button {background:transparent;border-color:transparent;border-radius:30px}
+nav button[aria-pressed=true],button.primary:enabled {background:#095968;color:white;border-color:#095968}
+nav button:last-child {margin-left:auto;border-color:#a5c9ca}
+button.primary:enabled:hover {background:#00404f}
+button:disabled {background:#eaf1f1;border-color:#e1ebeb;color:#536d75;cursor:default}
+article {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:30px;padding:22px 24px;background:white;border:1px solid #d5e6e5;border-radius:17px;margin-bottom:12px;box-shadow:0 3px 6px #103b4e05}
+article[hidden] {display:none}
+article:has(input:checked) {border-color:#2b958c;box-shadow:inset 4px 0 #2b958c;background:#fafffd}
+.pitch {display:grid;align-content:start;grid-template-columns:auto 1fr;gap:0 15px;cursor:pointer}
+input[type=checkbox] {width:22px;height:22px;margin:1px 0;accent-color:#087369;cursor:pointer}
+.meta {display:flex;align-items:center;gap:10px;color:#54717a;font-size:11px;letter-spacing:1px}
+.meta span {background:#def5ee;color:#156654;padding:3px 8px;border-radius:6px}
+[data-group="Traps"] .meta span {color:#8b4516;background:#ffecd9}
+[data-group="Outfits"] .meta span {color:#5c4896;background:#eee8fc}
+[data-group="Wildcards"] .meta span {color:#8b3f68;background:#fde8f1}
+strong,.description {grid-column:2}
+strong {font-size:22px;line-height:1.2;margin:9px 0 6px;letter-spacing:-.5px}
+.description {color:#325560}
+textarea {display:block;width:100%;min-height:82px;padding:10px 12px;border:1px solid #c4dada;background:#f7fbfa;border-radius:10px;resize:vertical;line-height:1.4}
+textarea::placeholder {color:#607880}
+.actions {margin-top:10px}
+.delivery {font-size:14px;color:#1c6363;margin:9px 0 0}
+.delivery:empty {display:none}
+#offline {font-size:14px;color:#325560}
+#offline a {color:#095968}
+select {flex:1;min-width:0}
+.primary {display:flex;gap:7px;align-items:center;justify-content:center}
+dialog {padding:22px;width:min(520px,94%);border:none;border-radius:16px;color:inherit}
+dialog::backdrop {background:#092e3c99}
+dialog textarea {margin:15px 0}
+#feedback {position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#093e51;color:white;border-radius:13px;padding:12px 18px;width:max-content;max-width:92%;box-shadow:0 6px 30px #0002}
+#feedback:empty {display:none}
+footer,#empty {text-align:center;margin-top:26px}
+@media(max-width:880px){
+  .scene {right:-45px;transform:scale(.8);transform-origin:bottom}
+  article {grid-template-columns:1fr;gap:16px}
+  .notes {padding-left:37px}
+}
+@media(max-width:680px){
+  main {padding:12px}
+  .scene {display:none}
+  header {padding:22px}
+  header p {max-width:100%}
+  .tools {width:100%;gap:6px}
+  #storage {flex:1;font-size:12px}
+  nav {margin:14px 0;gap:4px}
+  nav button {padding:7px 10px}
+  nav button:last-child {margin-left:0}
+  article {padding:17px 15px}
+  .pitch {column-gap:10px}
+  .notes {padding:0}
+  select,textarea {font-size:16px}
+  .actions {gap:6px}
+  .actions>* {padding:9px 7px}
+  .primary svg {display:none}
+}
+</style>
+<main>
+  <div class="top">
+    <div class="brand">Aquarium</div>
+    <div class="tools">
+      <span id="storage" role="status"></span>
+      <button id="backup">Back up</button><button id="restore">Restore</button>
+      <input type="file" id="file" accept=".json" hidden>
+    </div>
+  </div>
+  <header>
+    <h1>Pip’s idea book</h1>
+    <p id="intro">Check your favorites and add notes. Open the connected checklist to send ideas, or copy a brief for chat.</p>
+    <div class="scene" aria-hidden="true">
+      <i></i>
+      <img alt="" class="kelp" src="../../Art/prop-seaweed.png">
+      <img alt="" class="pip" src="../../Art/Swimmer.png">
+      <img alt="" class="shell" src="../../Art/prop-oyster.png">
+    </div>
+  </header>
+  <p id="offline">Offline copy · <a href="http://127.0.0.1:48271/">Open connected checklist</a> after launching Open Idea Book.command. Use Back up here and Restore there to transfer your notes.</p>
+  <nav aria-label="Filter ideas"></nav>
+  <div id="list"></div>
+  <p hidden id="empty">Check an idea under All to add it to your shortlist.</p>
+  <footer>All ideas are proposals. Practice visits run locally in the proposed designs. Back up your notes before switching browsers.</footer>
+</main>
+<template id="card">
+  <article>
+    <label class="pitch">
+      <input type="checkbox">
+      <span class="meta"></span>
+      <strong></strong>
+      <span class="description"></span>
+    </label>
+    <div class="notes">
+      <textarea rows="3" placeholder="Your notes or changes…"></textarea>
+      <div class="actions">
+        <select autocomplete="off">
+          <option>Design only</option>
+          <option>Design &amp; build</option>
+        </select>
+        <button class="primary" disabled>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="10" rx="2"/><path d="M10 3V2H2v9h1"/></svg>
+          Copy brief
+        </button>
+      </div>
+      <p class="delivery" role="status"></p>
+    </div>
+  </article>
+</template>
+<dialog>
+  <b>Copy this brief and paste it into your Aquarium chat.</b>
+  <textarea readonly rows="10" aria-label="Brief for manual copying"></textarea>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<div id="feedback" role="status"></div>
+<!-- Append batches to this catalog. Keep IDs and prior pitches stable. -->
+<script id="ideas" type="application/json">
+[
+  ["A01", "Objects", "Hermit’s Housing Office", "Tap the shell rack to offer a vacancy. Pip holds up a shell for a tiny hermit crab. The crab tries it on, then waddles home wearing either your pick or the price tag."],
+  ["A02", "Objects", "Shipwreck Laundry", "Pick a pattern for a pennant hanging between two broken masts. Pip turns the wringer. A school of fish swims out wearing matching stripes or polka dots until the next wash."],
+  ["A03", "Objects", "Sandcastle Press", "Tap the upside-down bucket to invite Pip over. Each finished visit adds a tier to the castle, up to three. Tap the flag to send in a miniature tide and start again."],
+  ["A04", "Objects", "Midnight Noodle Cart", "Order a short or long kelp noodle. Pip slurps one end while a shrimp tugs the other. Order the long one and they end up tied in a bow for a beat."],
+  ["A05", "Traps", "Barnacle Bells", "Hang bells beside a practice entrance. The first bulky prize carried through rings them once and wakes the resident. Spot quivering shells while scouting and pick a lighter prize to slip through quietly."],
+  ["A06", "Traps", "Sticky Anemone", "Plant one beside a practice shortcut. Its tentacles hug the first visitor for two seconds, then wave goodbye. Drifting pink petals warn you to take the longer, free route."],
+  ["A07", "Traps", "Decoy Doormat", "Lay a suspiciously tidy mat by a practice exit. The first muddy visitor leaves glowing footprints for five seconds. Choose the sandy approach instead of the muddy one to stay clean."],
+  ["A08", "Outfits", "Window Washer’s Overalls", "Dress Pip before scrubbing the glass. A tiny squeegee stamps each square you fully clean. Those squares stay clear for at least twelve hours, up from six, even after Pip changes clothes."],
+  ["A09", "Outfits", "Flying Fish Jacket", "Wear it for a practice visit. On the first open-water crossing, the sleeves fan out and cut crossing time in half. They tuck back into pockets for the rest of the trip."],
+  ["A10", "Outfits", "Pearl Diver’s Smock", "Wear it when Pip collects a ready oyster pearl. A glint rolls from the cuff into the shell. The next pearl needs only two distinct activities. The bonus never stacks or adds spendable pearls."],
+  ["A11", "Wildcards", "Glass Graffiti", "Trace a shape in the algae with the cleaning brush. Tap the snail stamp and tiny snails line the clean edge for a minute, then scatter without changing your brushwork."],
+  ["A12", "Wildcards", "The Missing Sock", "Start a scavenger hunt. One striped sock peeks out from a reachable decoration. Tap the right object and Pip pulls out a whole string of socks. Each round hides just one."],
+  ["B01", "Furniture", "Scallop Armchair", "A fan of coral-pink velvet curls around a plump cream seat. A single pearl button sits in the middle of the backrest."],
+  ["B02", "Furniture", "Tidepool Coffee Table", "A wavy ring of honey oak frames a sea-glass tabletop. Under the glass, a peach starfish rests on a bed of little white pebbles."],
+  ["B03", "Furniture", "Fishbowl TV", "A round blue fishbowl sits inside a chunky wooden television on splayed legs. Two sprigs of kelp stand in for the antennas."],
+  ["B04", "Furniture", "Buoy Footstool", "A squat cushion with coral and cream wedges, a thick rope around its middle and three little oak feet."],
+  ["B05", "Furniture", "Sea Fan Divider", "Three folding oak frames hold lace-like pink sea fans. Their scalloped tops rise from shortest to tallest like a wave."],
+  ["B06", "Furniture", "Porthole Wardrobe", "A mint submarine stood on end, with a rounded brass roof, two round windows and a tiny red valve wheel where the doors meet."],
+  ["B07", "Furniture", "Seahorse Nightstand", "A golden seahorse curls its tail into a pedestal beneath a single round drawer with a pearl knob."],
+  ["B08", "Furniture", "Jellyfish Reading Nook", "A mint jellyfish bell hangs from a curved oak stand. Short lilac tassels frame a deep cream sling seat underneath."],
+  ["B09", "Furniture", "Sand Dollar Rug", "A round oatmeal-colored rug with a five-petal star woven into the center and a softly notched peach border."],
+  ["B10", "Furniture", "Lighthouse Clock", "A coral-and-cream striped tower with a clock face just below the lantern room. A little brass pendulum fills the arched doorway."],
+  ["B11", "Furniture", "Crabfoot Tub", "A deep mint bathtub balances on four golden crab legs. Two little claws curl over the cream rim to hold a folded towel."],
+  ["B12", "Furniture", "Sailboat Hamper", "A woven boat-shaped basket with a cream laundry bag folded into a triangular sail. A coral sock flies from the mast."],
+  ["B13", "Furniture", "Coral Coat Rack", "A branch of pink coral stands on a heavy driftwood base. A buttery yellow rain hat hangs from the tallest tip."],
+  ["B14", "Furniture", "Whale Tail Bench", "A long cream seat curves up at both ends into teal whale tails. A row of pale stitches traces the edge of each fluke."],
+  ["B15", "Furniture", "Sandcastle Cubby", "A squat sandcastle with two turret shelves, arched cubbies and a tiny red flag. Rolled mint towels fill the arches."]
+]
+</script>
+<script>
+'use strict';
+const ideas = JSON.parse(document.querySelector("#ideas").textContent);
+const find = selector => document.querySelector(selector);
+const token = find('meta[name=bridge]').content;
+if (token) {
+  find('#offline').hidden = true;
+  find('#intro').textContent = 'Check an idea and add notes. Send it straight to your Aquarium chat for the team to design. Choose “Design & build” to approve code changes too.';
+}
+const cards = new Map();
+const key = 'aquarium.idea-book.v1.';
+let filter = 'All';
+let noticeTimer;
+function notice(message) {
+  find('#feedback').textContent = message;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => find('#feedback').textContent = '', 5000);
+}
+
+const unsaved = new Set();
+function storageStatus() {
+  find('#storage').textContent = unsaved.size ? 'Storage unavailable · Back up to keep edits' : 'Saved in this browser';
+}
+function validDraft(draft) {
+  return typeof draft?.checked === 'boolean' && typeof draft.notes === 'string';
+}
+function load(id) {
+  try {
+    const raw = localStorage.getItem(key + id);
+    if (raw === null) return;
+    const draft = JSON.parse(raw);
+    if (validDraft(draft)) return draft;
+  } catch {}
+  unsaved.add(id);
+}
+function save(id) {
+  try {
+    localStorage.setItem(key + id, JSON.stringify(cards.get(id).draft()));
+    unsaved.delete(id);
+  } catch {
+    unsaved.add(id);
+  }
+  storageStatus();
+}
+
+function filterCards() {
+  let count = 0;
+  for (const {row, check} of cards.values()) {
+    if (check.checked) count++;
+    row.hidden = filter === 'Shortlist' ? !check.checked : filter !== 'All' && filter !== row.dataset.group;
+  }
+  find('#empty').hidden = filter !== 'Shortlist' || count > 0;
+  for (const button of find('nav').children) {
+    button.setAttribute('aria-pressed', button.value === filter);
+    if (button.value === 'Shortlist') button.textContent = 'Shortlist · ' + count;
+  }
+}
+
+async function copyBrief(id, brief) {
+  try {
+    await navigator.clipboard.writeText(brief);
+    notice(id + ' copied. Paste it into your Aquarium chat.');
+  } catch {
+    const box = find('dialog textarea');
+    box.value = brief;
+    find('dialog').showModal();
+    box.focus();
+    box.select();
+  }
+}
+
+for (const [id, group, name, pitch] of ideas) {
+  const row = find('#card').content.firstElementChild.cloneNode(true);
+  const check = row.querySelector('input');
+  const notes = row.querySelector('textarea');
+  const mode = row.querySelector('select');
+  const action = row.querySelector('button');
+  const delivery = row.querySelector('.delivery');
+  let sending = false;
+  const badge = document.createElement('span');
+  row.id = id;
+  row.dataset.group = group;
+  badge.textContent = group;
+  row.querySelector('.meta').append(id, badge);
+  row.querySelector('strong').textContent = name;
+  row.querySelector('.description').textContent = pitch;
+  check.setAttribute('aria-label', 'Shortlist ' + id + ' ' + name);
+  notes.setAttribute('aria-label', 'Notes for ' + id);
+  mode.setAttribute('aria-label', 'Mode for ' + id);
+  action.setAttribute('aria-label', token ? 'Send ' + id + ' to agents' : 'Copy brief for ' + id);
+  if (token) action.textContent = 'Send to agents';
+
+  function apply(draft) {
+    check.checked = draft.checked;
+    notes.value = draft.notes;
+    mode.selectedIndex = 0;
+    action.disabled = !check.checked || sending;
+    delivery.textContent = '';
+  }
+  cards.set(id, {row, check, apply, draft: () => ({checked: check.checked, notes: notes.value})});
+  apply(load(id) ?? {checked:false, notes:''});
+  notes.oninput = () => { delivery.textContent = ''; save(id); };
+  mode.onchange = () => { delivery.textContent = ''; };
+  check.onchange = () => {
+    action.disabled = !check.checked || sending;
+    if (!check.checked) mode.selectedIndex = 0;
+    save(id);
+    filterCards();
+  };
+  action.onclick = async () => {
+    if (sending || !check.checked) return;
+    if (token) {
+      const request = {id, mode:mode.value, notes:notes.value};
+      if (request.notes.length > 16000) {
+        delivery.textContent = 'Shorten these notes to 16,000 characters before sending.';
+        return;
+      }
+      if (mode.selectedIndex === 1 && !confirm('Send ' + id + ' · ' + name + ' with these notes and authorize changes to the Aquarium project?')) return;
+      sending = action.disabled = mode.disabled = notes.readOnly = check.disabled = true;
+      delivery.textContent = 'Sending ' + id + '…';
+      try {
+        const response = await fetch('/send', {
+          method:'POST', headers:{'Content-Type':'application/json','X-Idea-Token':token},
+          body:JSON.stringify(request), signal:AbortSignal.timeout(35000)
+        });
+        const result = await response.text();
+        if (response.status === 403) {
+          delivery.textContent = 'Connection expired. Reload this checklist before sending.';
+        } else if (response.status === 400 || result === 'failed') {
+          delivery.textContent = 'Could not queue this idea. Check Codex and reload the checklist.';
+        } else if (response.ok && ['queued','queued-open'].includes(result)) {
+          delivery.textContent = id + ' · ' + request.mode + ' queued. ' + (result === 'queued-open'
+            ? 'Check the Aquarium chat. Automatic resume was unavailable.' : 'Replies appear in the Aquarium chat.');
+        } else throw Error('Unconfirmed');
+      } catch {
+        delivery.textContent = 'Delivery unconfirmed. Check the chat and reopen Open Idea Book.command if needed. An identical send checks the same receipt.';
+      } finally {
+        sending = mode.disabled = notes.readOnly = check.disabled = false;
+        action.disabled = !check.checked;
+      }
+      return;
+    }
+    const brief = [
+      'Aquarium idea ' + id + ' · ' + name + ' (' + group + ')',
+      'Mode — ' + mode.value,
+      mode.selectedIndex === 0 ? 'Coordinate a design for this idea only. No file changes.' :
+        'Coordinate design, implementation and verification for this idea only.',
+      pitch, '', 'My notes', notes.value
+    ].join('\n');
+    copyBrief(id, brief);
+  };
+  find('#list').append(row);
+}
+for (const label of ['All', ...new Set(ideas.map(idea => idea[1])), 'Shortlist']) {
+  const button = document.createElement('button');
+  button.value = label;
+  button.textContent = label === 'All' ? 'All · ' + ideas.length : label;
+  button.onclick = () => { filter = label; filterCards(); };
+  find('nav').append(button);
+}
+filterCards();
+storageStatus();
+
+find('#backup').onclick = () => {
+  const drafts = Object.fromEntries(Array.from(cards, ([id, card]) => [id,card.draft()]));
+  const data = JSON.stringify({format:key, drafts}, null, 2);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+  link.download = 'Aquarium-ideas-' + new Date().toISOString().slice(0,10) + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+find('#restore').onclick = () => find('#file').click();
+find('#file').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const entries = Object.entries(data.drafts);
+    if (data.format !== key || !entries.length || !entries.every(([id,draft]) => cards.has(id) && validDraft(draft))) {
+      throw new Error('Unknown backup');
+    }
+    const count = entries.length === 1 ? '1 idea' : entries.length + ' ideas';
+    if (!confirm('Restore ' + count + ' and replace the matching notes and checkmarks?')) return;
+    for (const [id,draft] of entries) {
+      cards.get(id).apply(draft);
+      save(id);
+    }
+    filterCards();
+    notice('Restored ' + count + '.');
+  } catch {
+    notice('Cannot restore this file. Choose an Aquarium backup for this idea book.');
+  }
+};
+</script>
+</html>

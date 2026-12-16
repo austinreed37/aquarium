@@ -18,8 +18,10 @@ The nine individual SVGs contain whole-pixel paths grouped by ink. Open them at 
 | camera | 14 × 12 | Lens (26, 36), flash (32, 34) |
 | bubbler | 20 × 10 | Pipes (24, 34), (32, 30), (40, 38) |
 | oyster | 13 × 13 | Pearl (32, 40) |
-| seaweed | 25 × 20 | Kelp roots (32, 46) |
+| seaweed | 25 × 20 | Paddle kelp roots (32, 46) |
 | fountain | 21 × 21 | Spout (32, 23) |
-| rock | 31 × 23 | Starfish (22, 42) |
+| rock | 31 × 23 | Starfish (22, 42) and resting spot (32, 30) |
+
+The rock’s flat top is 16 source pixels above its anchor. The small toys fit within the same transparent margins as before, so the lamp glow, bubbles, camera flash and pearl keep their attachment points when the art is mirrored.
 
 The drawing commands and palette live in [Tools/objects.rb](../../../Tools/objects.rb). Run `ruby Tools/objects.rb` from the project root to rebuild the SVGs, previews and nine runtime PNGs under Art. It replaces any manual changes to those exports. Keep separate Pixelmator working documents for revisions.

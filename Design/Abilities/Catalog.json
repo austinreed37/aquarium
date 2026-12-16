@@ -278,6 +278,159 @@
       "anchorName": "floor contact"
     },
     {
+      "id": "armchair",
+      "name": "Scallop Armchair",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Settle in",
+      "cue": "When Pip arrives",
+      "hint": "Pip crosses his ankles or puts his feet up on a nearby stool.",
+      "trigger": "arriveAtProp",
+      "effect": "settle",
+      "durationSeconds": 5,
+      "anchor": [
+        16,
+        17
+      ],
+      "anchorName": "cushion"
+    },
+    {
+      "id": "table",
+      "name": "Tidepool Coffee Table",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Peer through",
+      "cue": "When Pip arrives",
+      "hint": "Pip peers through the sea glass at the starfish below.",
+      "trigger": "arriveAtProp",
+      "effect": "inspect",
+      "durationSeconds": 3,
+      "anchor": [
+        16,
+        16
+      ],
+      "anchorName": "glass"
+    },
+    {
+      "id": "tv",
+      "name": "Fishbowl TV",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Watch TV",
+      "cue": "When Pip arrives",
+      "hint": "Pip watches the glowing bowl from a seat facing it when one is available.",
+      "trigger": "arriveAtProp",
+      "effect": "watch",
+      "durationSeconds": 5,
+      "anchor": [
+        10,
+        16
+      ],
+      "anchorName": "screen"
+    },
+    {
+      "id": "stool",
+      "name": "Buoy Footstool",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Bounce",
+      "cue": "When Pip arrives",
+      "hint": "Pip bounces onto the cushion and settles in.",
+      "trigger": "arriveAtProp",
+      "effect": "perch",
+      "durationSeconds": 3,
+      "anchor": [
+        16,
+        19
+      ],
+      "anchorName": "tuft"
+    },
+    {
+      "id": "nightstand",
+      "name": "Seahorse Nightstand",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Rummage",
+      "cue": "When Pip arrives",
+      "hint": "Pip checks the drawer without moving your things.",
+      "trigger": "arriveAtProp",
+      "effect": "rummage",
+      "durationSeconds": 3,
+      "anchor": [
+        13,
+        15
+      ],
+      "anchorName": "pearl"
+    },
+    {
+      "id": "nook",
+      "name": "Jellyfish Reading Nook",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Cozy read",
+      "cue": "When Pip arrives",
+      "hint": "Pip opens a book under the bell. A nearby lamp lights the pages.",
+      "trigger": "arriveAtProp",
+      "effect": "cozyRead",
+      "durationSeconds": 6,
+      "anchor": [
+        16,
+        17
+      ],
+      "anchorName": "sling"
+    },
+    {
+      "id": "rug",
+      "name": "Sand Dollar Rug",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Sand angel",
+      "cue": "When Pip arrives",
+      "hint": "Pip stretches out to make a sand angel.",
+      "trigger": "arriveAtProp",
+      "effect": "sandAngel",
+      "durationSeconds": 4,
+      "anchor": [
+        16,
+        23
+      ],
+      "anchorName": "center"
+    },
+    {
+      "id": "tub",
+      "name": "Crabfoot Tub",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Bubble bath",
+      "cue": "When Pip arrives",
+      "hint": "Pip soaks in the foam with a rubber duck if one is nearby.",
+      "trigger": "arriveAtProp",
+      "effect": "bathe",
+      "durationSeconds": 6,
+      "anchor": [
+        16,
+        17
+      ],
+      "anchorName": "basin"
+    },
+    {
+      "id": "hamper",
+      "name": "Sailboat Hamper",
+      "slot": "decoration",
+      "phase": "proposed",
+      "ability": "Sock toss",
+      "cue": "When Pip arrives",
+      "hint": "Pip tosses a sock into the little sailboat.",
+      "trigger": "arriveAtProp",
+      "effect": "toss",
+      "durationSeconds": 3,
+      "anchor": [
+        17,
+        19
+      ],
+      "anchorName": "rim"
+    },
+    {
       "id": "tide",
       "name": "Tide Suit",
       "slot": "outfit",

@@ -1,37 +1,30 @@
-# Aquarium · Wardrobe art
+# Finn’s wardrobe
 
-Open **Lineup.pxd** in Pixelmator Pro to edit the three characters and two objects side by side. I drew the new silhouettes and color clusters as explicit pixel rows, imported the resulting vector paths into Pixelmator Pro, then saved the document and exported the transparent preview. The 12 named layer groups preserve the original square pixels at 8×. No generative image tool was used.
+[Compare Pearl, Poppy and Finn](PipPrototypes.png) · [Check breathing](Breathing.gif) · [Inspect all poses](Poses.png) · [Check furniture contacts](Contacts.png)
 
-![Pip, two new looks, the Shell Key and Bubble Satchel](Lineup.png)
+**Finn** is the production template. The mint hood, two little dots on the crest, cheek fins and tail come from study C. The white face runs into the body. The hand and foot poses use soft teal outlines. **Pearl** and **Poppy** remain design references for a future wardrobe expansion. Their original pixel rows and blink and wave studies live in [Tools/PipStudies.swift](../../Tools/PipStudies.swift).
 
-| Cell | Character or item | Named groups in the lineup, back to front |
-| --- | --- | --- |
-| 0 | Pip, human | 0-body · 0-tide · 0-crest |
-| 1 | Human in a Rain Slicker with a Pearl Bob | 1-body · 1-slicker · 1-bob |
-| 2 | Finfolk in a Courier Coat with a Kelp Braid | 2-body · 2-fins · 2-courier · 2-braid |
-| 3 | Shell Key | 3-key |
-| 4 | Bubble Satchel | 4-satchel |
+The default appearance is Finfolk, Porcelain, Teal Finn Hood and Teal Tide Suit. Choosing Human removes the cheek fins and tail. The hood keeps the original crest identifier, so older saves can still decode their style and dyes. A resident keeps its name independently of its look.
 
-Each lineup cell measures 320 × 320. For production, open any source in **Layers/** for a transparent 40 × 40 piece. Keep the entire canvas on export. Snap all edits to whole pixels and use nearest-neighbor display. The body is a template with an empty clothing slot. Always pair it with one outfit. The Shell Key and Bubble Satchel are inventory objects.
+## Editing the artwork
 
-## Alignment
+Each editable SVG in [Layers](Layers) contains three 40 × 40 views in a 120 × 40 strip. From left to right they face forward, right and away. The renderer mirrors the finished right-facing frame for left. Preserve the canvas and indexed pixel runs. The body, fins, three head styles and three outfits share one set of joint positions. Skin, hair and cloth colors each have their own four indexed shades. Eyes, blush, outlines and highlights stay independent of custom dyes.
 
-- Coordinates start at the top left, counting from zero. Eyes remain at x 17 and 22, rows 14–15. The collar starts at row 19 or 20. Feet end on row 35.
-- Register every layer at (0, 0), then composite body → optional fins → outfit → hair. Mirror the assembled character for left-facing motion. Keep hair, fins and carried items in the same coordinate frame.
-- The body, Tide Suit and Coral Crest reconstruct the current 40 × 40 Pip sprite pixel for pixel. The other styles are proposals. Check the eye overlay and both shoulders after each edit.
+Use integer coordinates from the top left of each 40 × 40 cell. At rest, Finn occupies columns 10–29 and rows 4–35. Keep the feet on row 35. See the [animation plan](../Animations.md) before adding a new pose or piece of furniture.
 
-## Color slots
+## Rebuilding and checking
 
-**Pieces.svg** is the prototype's shared library of overlaid groups. Use IDs to select layers, or open one file in Layers to view it alone. Preserve the named color classes when preparing new styles. CSS classes use a zero-based index, darkest to lightest. The original three-tone skin and Tide Suit use indices 1–3. Outlines, eye whites and accent hardware are independent of dye.
+From the project root, run `ruby Tools/characters.rb` to regenerate the strips from indexed rows. This overwrites edits to the SVGs. For edits made directly in the strips, start with the compiler below.
 
-| Dye | 0 | 1 | 2 | 3 |
-| --- | --- | --- | --- | --- |
-| skin | — | bd6e5e | f2a980 | ffd6a1 |
-| hair · Coral | 744d8b | bc6596 | f89999 | ffdbb2 |
-| hair · Lilac | 4d427c | 7962ab | b1a0ee | f5d6ff |
-| hair or fin · Teal | 145069 | 137c90 | 25bec1 | b4ffec |
-| cloth · Tide | — | 0b7689 | 16b8b9 | a4f6df |
-| cloth · Gold | 98434e | d7753c | ffb332 | fff1a4 |
-| cloth · Indigo | 37345e | 44468d | 6275c6 | b6ddff |
+```sh
+ruby Tools/compile_wardrobe.rb
+swiftc -O Shared/Appearance.swift Shared/WardrobePixels.swift Tests/AppearanceChecks.swift -o /tmp/AppearanceChecks
+/tmp/AppearanceChecks --export
+swiftc Shared/Appearance.swift Shared/WardrobePixels.swift Tools/PreviewPoses.swift -o /tmp/PreviewPoses
+/tmp/PreviewPoses
+swift Tools/SpriteScale.swift Design/Isometric/Scale.png
+```
 
-These files are a design kit. They leave the shipped swimmer, pixel source and runtime unchanged.
+The appearance check compares the default against the approved pixels in PipPrototypes.png and covers all four directions, eight actions and the wardrobe combinations. Keep that reference stable. To reproduce the comparison sheet from the original three designs, run `swift Tools/PipStudies.swift`.
+
+Lineup.pxd, Lineup.png, Pieces.svg and Lineup.svg archive the earlier wardrobe studies and inventory ideas. The current runtime reads Shared/WardrobePixels.swift.
