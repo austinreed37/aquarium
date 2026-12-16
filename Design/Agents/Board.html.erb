@@ -1,0 +1,162 @@
+<%
+  current, history = data.fetch('tasks').partition { |task| %w[active blocked review].include?(task['phase']) }
+  labels = {'active'=>'In progress', 'blocked'=>'Blocked', 'review'=>'In review', 'done'=>'Done', 'cancelled'=>'Cancelled'}
+  stamp = ->(value) { value.to_s.sub('T', ' ').sub(/(\.\d+)?Z\z/, ' UTC') }
+%>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="12">
+<title>Aquarium · Team board</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8f8;color:#123443;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:1280px;margin:auto;padding:32px clamp(16px,4vw,56px) 56px}
+header,.line,.byline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+header,.line{justify-content:space-between}
+header{padding:26px 30px;border-radius:20px;background:linear-gradient(110deg,#0c3144,#085969);color:white}
+header svg{width:52px;color:#80e4cd}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.04em;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.025em;margin:28px 0 12px}
+h3{font-size:17px;letter-spacing:-.015em;line-height:1.35}
+small,time,.byline,summary{font-size:13px;color:#4f6874}
+header small,header time{color:#bce8e3;display:block}
+.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:700;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
+.card{border:1px solid #d8e5e7;border-radius:15px;background:white;box-shadow:0 3px 6px #16344205;overflow:hidden}
+article,.memory,.empty{padding:18px 21px}
+article+article{border-top:1px solid #e1ebec}
+article.blocked{background:#fff8f2;box-shadow:inset 4px 0 #c95823}
+.badge{font-size:12px;font-weight:650;line-height:1.6;border-radius:7px;padding:2px 8px;background:#ecf2f4;color:#425d6b}
+.active .phase,.clean{background:#def6ed;color:#036653}
+.review .phase{background:#eceaff;color:#5143a2}
+.blocked .phase,.flag{background:#ffeadb;color:#94380c}
+code{font:12px/1.6 ui-monospace,Menlo,monospace;color:#285966}
+.empty{color:#4f6874}
+.empty strong{display:block;color:#285966}
+p,.task h3,details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:#116858}
+details code{display:block;margin-top:5px}
+.memory h3{font-size:15px;color:#096855}
+.memory h3:not(:first-child){margin-top:19px;padding-top:17px;border-top:1px solid #e1ebec}
+.memory p,.memory ul{font-size:14px}
+ul{padding-left:18px}
+li{margin-top:6px}
+li::marker{color:#168d80}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:0}header{padding:20px}header svg{width:35px}main{padding-top:16px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="byline">
+      <svg viewBox="0 0 56 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M13 27Q33 5 50 27Q33 49 13 27L3 36V18Z"/><circle cx="39" cy="25" r="1.2"/>
+        <circle cx="45" cy="9" r="3.5"/><path d="M5 44q6-5 12 0t12 0t12 0t12 0"/>
+      </svg>
+      <div><small class="eyebrow">Aquarium</small><h1 style="color:white">Team board</h1></div>
+    </div>
+    <div><small>Local board · Refreshes every 12s</small><time>Updated <%= h(stamp.call(data['updated'])) %></time></div>
+  </header>
+  <div class="grid">
+    <div>
+      <section>
+        <h2>Current assignments <span class="badge"><%= h(current.size) %></span></h2>
+        <div class="card">
+        <% if current.empty? %>
+          <p class="empty"><strong>No active claims</strong>Check for uncommitted changes before starting work.</p>
+        <% end %>
+        <% current.each do |t| %>
+          <article class="task <%= h(t['phase']) %>">
+            <div class="line">
+              <div class="byline">
+                <span class="badge phase"><%= h(labels[t['phase']]) %></span>
+                <% if t['stale'] %><span class="badge flag">Stale · Check with owner</span><% end %>
+                <code><%= h(t['id']) %></code>
+              </div>
+              <time><%= h(stamp.call(t['updated'])) %></time>
+            </div>
+            <h3><%= h(t['title']) %></h3>
+            <div class="byline"><strong><%= h(t['owner']) %></strong><code><%= h(t['branch']) %></code></div>
+            <% unless t['note'].to_s.empty? %><p><%= h(t['note']) %></p><% end %>
+            <details>
+              <summary><%= h(t['writes'].size) %> writable · <%= h(t['reads'].size) %> dependencies · Scope and rules</summary>
+              <code><%= h(t['root']) %></code>
+              <code>Base <%= h(t['base'].to_s[0,10]) %> · Revision <%= h(t['revision']) %></code>
+              <% t['writes'].each do |path| %><code>Write · <%= h(path) %></code><% end %>
+              <% t['reads'].each do |path| %><code>Read · <%= h(path) %></code><% end %>
+              <% t['rules'].each do |key,value| %><code><%= h(key) %> = <%= h(value) %></code><% end %>
+            </details>
+          </article>
+        <% end %>
+        </div>
+      </section>
+      <section>
+        <h2>Worktrees</h2>
+        <div class="card">
+        <% if data['worktrees'].empty? %><p class="empty">No worktrees reported.</p><% end %>
+        <% data['worktrees'].each do |wt| %>
+          <article>
+            <div class="line">
+              <strong><%= h(wt['branch']) %></strong>
+              <% if wt['unavailable'] %>
+                <span class="badge flag">Unavailable</span>
+              <% elsif wt['dirty'] == 0 %>
+                <span class="badge clean">Clean</span>
+              <% else %>
+                <div class="byline">
+                  <% unless current.any? { |task| task['root'] == wt['path'] && !task['writes'].empty? } %>
+                    <span class="badge flag">No writer claimed</span>
+                  <% end %>
+                  <span class="badge flag"><%= h(wt['dirty']) %> changed</span>
+                </div>
+              <% end %>
+            </div>
+            <% unless wt['unavailable'] %>
+              <div class="byline"><code><%= h(wt['head'].to_s[0,10]) %></code><span><%= h(wt['ahead']) %> ahead · <%= h(wt['behind']) %> behind</span></div>
+            <% end %>
+            <small><%= h(wt['path']) %></small>
+          </article>
+        <% end %>
+        </div>
+      </section>
+      <section>
+        <h2>Recent handoffs</h2>
+        <div class="card">
+        <% if history.empty? %><p class="empty">Completed and cancelled tasks will appear here.</p><% end %>
+        <% history.first(8).each do |t| %>
+          <article>
+            <div class="line"><strong><%= h(t['title']) %></strong><span class="badge"><%= h(labels[t['phase']]) %></span></div>
+            <div class="byline">
+              <span><%= h(t['owner']) %></span><code><%= h(t['branch']) %> <%= h(t['commit'].to_s[0,10]) %></code>
+              <time><%= h(stamp.call(t['updated'])) %></time>
+            </div>
+            <% unless t['note'].to_s.empty? %><p><%= h(t['note']) %></p><% end %>
+          </article>
+        <% end %>
+        </div>
+      </section>
+    </div>
+    <aside>
+      <h2>Project memory</h2>
+      <div class="card memory">
+        <% if data['memory'].to_s.strip.empty? %><small>No decisions recorded yet.</small><% end %>
+        <% data['memory'].to_s.lines.map(&:strip).reject(&:empty?).chunk { |line| line.start_with?('- ') }.each do |bullets, lines| %>
+          <% if bullets %>
+            <ul><% lines.each do |line| %><li><%= h(line.delete_prefix('- ')) %></li><% end %></ul>
+          <% else %>
+            <% lines.each do |line| %>
+              <% if line.start_with?('#') %><h3><%= h(line.sub(/\A#+\s*/, '')) %></h3>
+              <% else %><p><%= h(line) %></p><% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
